@@ -5,6 +5,9 @@
   "siteUrl": "https://shangguan2613.github.io/dendenpages/",
   "author": "denden (@zhujiwoo)",
   "xHandle": "@zhujiwoo",
+  "xUrl": "https://x.com/zhujiwoo",
+  "githubHandle": "@ShangGuan2613",
+  "githubUrl": "https://github.com/ShangGuan2613",
   "githubRepo": "https://github.com/ShangGuan2613/dendenpages",
   "language": "zh-CN",
   "entries": [
@@ -12,14 +15,19 @@
       "id": "dynamic-programming",
       "kind": "translation",
       "category": "收藏译文",
-      "title": "动态规划的故事（译自 Iago Leal de Freitas）",
+      "title": "动态规划的故事",
+      "rssTitle": "动态规划的故事（译自 Iago Leal de Freitas）",
       "path": "translations/dynamic-programming/",
       "pubDate": "2026-12-28",
+      "readTime": "约 20 分钟阅读",
+      "tags": "动态规划 · 数学与算法",
+      "math": true,
       "originalTitle": "A Tale of Dynamic Programming",
       "originalAuthor": "Iago Leal de Freitas",
+      "originalAuthorUrl": "https://iagoleal.com/about/",
       "originalUrl": "https://iagoleal.com/posts/dynamic-programming/",
       "originalDate": "2022-06-25",
-      "summary": "译自 Iago Leal de Freitas 原作 A Tale of Dynamic Programming：从状态机与贝尔曼最优性原理出发，经巴拿赫不动点定理、价值迭代、策略迭代与逆向归纳，直至非确定性与随机动态规划。"
+      "summary": "从状态机与贝尔曼最优性原理出发，经巴拿赫不动点定理、价值迭代、策略迭代与逆向归纳，一路走至非确定性与随机动态规划。"
     },
     {
       "id": "context-meta",
@@ -28,7 +36,10 @@
       "title": "Context 与注意力：一种理解世界的元方法",
       "path": "posts/context-meta/",
       "pubDate": "2026-05-17",
-      "summary": "一部关于「有限智能」的通论——从 Context、Attention 与带宽三个定义出发，立下注意力守恒、局部性原理与压缩—检索权衡三大公理，推导至叙事设计、组织管理、人类认知与技术史，最终收敛为十条设计法则。"
+      "readTime": "约 12 分钟阅读",
+      "tags": "方法论 · 认知与系统",
+      "math": false,
+      "summary": "一部关于「有限智能」的通论——从定义与三大公理出发，串联叙事设计、组织管理、人类认知与技术史，最终收敛为十条可检验的设计法则。"
     }
   ]
 }

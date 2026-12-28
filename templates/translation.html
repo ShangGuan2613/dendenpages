@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="author" content="{{ORIGINAL_AUTHOR}}" />
+    <meta name="dcterms.date" content="{{ORIGINAL_DATE}}" />
+    <meta name="keywords" content="{{KEYWORDS}}" />
+    <meta name="description" content="{{SUMMARY}}（译自 {{ORIGINAL_AUTHOR}} 原作 {{ORIGINAL_TITLE}}）" />
+    <title>{{TITLE}}（译自 {{ORIGINAL_AUTHOR}}） | dendenpages</title>
+
+    <link rel="canonical" href="{{ORIGINAL_URL}}" />
+    <link rel="alternate" type="application/rss+xml" href="https://shangguan2613.github.io/dendenpages/rss.xml" title="dendenpages RSS 订阅" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23266d45'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fdfdfd' font-family='serif' font-size='34'%3E%E8%AF%91%3C/text%3E%3C/svg%3E" />
+
+    <meta property="og:site_name" content="dendenpages · 收藏译文" />
+    <meta property="og:type" content="article" />
+    <meta property="og:article:published_time" content="{{ORIGINAL_DATE}}" />
+    <meta property="og:url" content="https://shangguan2613.github.io/dendenpages/translations/{{SLUG}}/" />
+    <meta property="og:title" content="{{TITLE}}（{{ORIGINAL_TITLE}} 中文译本）" />
+    <meta property="og:description" content="{{SUMMARY}}" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@zhujiwoo" />
+
+    <script>(function(){try{var t=localStorage.getItem("dendenpages-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+    <link rel="stylesheet" href="../../css/krkis.css" />
+    <link rel="stylesheet" href="../../css/theorems.css" />
+    <script defer="" src="../../js/site.js"></script>
+{{KATEX_BLOCK}}
+  </head>
+  <body>
+    <aside class="vertical-folio" aria-hidden="true">
+      <svg width="10" height="16" viewBox="0 0 20 32" fill="none">
+        <polygon points="10,14 2,2 18,2" fill="var(--color-accent)" opacity="0.72" />
+        <polygon points="10,18 2,30 18,30" fill="var(--color-faded)" opacity="0.48" />
+      </svg>
+      <span>dendenpages · 收藏译文</span>
+    </aside>
+
+    <header id="top-bar">
+      <nav aria-label="主导航">
+        <ul>
+          <li class="home-button">
+            <a href="../../" class="brand-link">
+              <svg class="brand-seal-svg" data-decagonal-seal="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+              <span>dendenpages</span>
+            </a>
+          </li>
+          <li><a href="../../#posts">博客</a></li>
+          <li><a href="../../#translations" aria-current="page">译文</a></li>
+          <li><a href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer">英文原文</a></li>
+          <li><button type="button" class="ink-trigger" data-theme-toggle="1">夜间</button></li>
+          <li>
+            <a href="../../rss/" class="rss-link" title="RSS 订阅" aria-label="RSS 订阅">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <title>RSS Feed</title>
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <circle cx="5" cy="19" r="1"></circle>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <article class="post">
+        <header id="title-block-header">
+          <p class="post-kicker">收藏译文 · {{KICKER}}</p>
+          <hgroup class="subheading">
+            <h1 class="title">{{TITLE}}</h1>
+          </hgroup>
+          <p class="date">原作 {{ORIGINAL_DATE_CN}} · <span class="nowrap">{{ORIGINAL_AUTHOR}}</span> · {{READ_TIME}}</p>
+        </header>
+
+        <div class="Aside translation-notice">
+          <p><strong>原作者标注与译本说明</strong>：本文译自 {{ORIGINAL_AUTHOR_LINK}} 撰写并于 {{ORIGINAL_DATE_CN}} 发表的文章 <a href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer"><em lang="en">{{ORIGINAL_TITLE}}</em></a>。原文内容与图示版权均归原作者所有；本页面为收录于 <a href="../../">dendenpages</a> 的非官方中文译本，采用开源免费商用的「汇文正楷」排印。</p>
+        </div>
+
+        <div id="auto-toc"></div>
+
+        <!-- 在此处填入中文译文；原文本地素材统一放在 ./assets/ 下 -->
+        <h2 id="section-1">引言</h2>
+        <p>在此处开始翻译正文……</p>
+
+        <nav class="article-nav" aria-label="文章导航">
+          <a href="../../">← 返回 dendenpages 首页</a>
+          <a href="../../#translations">查看全部收藏译文 →</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer id="bottom-bar">
+      <span>原文版权 &copy; {{ORIGINAL_AUTHOR}} · <a href="{{ORIGINAL_URL}}" target="_blank" rel="noopener noreferrer">英文原文</a></span><br />
+      <span>收录于 <a href="../../">dendenpages</a> · X <a href="https://x.com/zhujiwoo" target="_blank" rel="noopener noreferrer">@zhujiwoo</a> · <a href="../../rss/">RSS 订阅</a></span><br />
+      <span>字格：汇文正楷（开源免费商用）{{FOOTER_KATEX}}</span>
+    </footer>
+  </body>
+</html>

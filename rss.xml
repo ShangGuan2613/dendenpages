@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://shangguan2613.github.io/dendenpages/translations/dynamic-programming/</guid>
       <pubDate>Mon, 28 Dec 2026 12:00:00 +0800</pubDate>
       <category>收藏译文</category>
-      <description>【译文 · 原作：Iago Leal de Freitas / A Tale of Dynamic Programming】译自 Iago Leal de Freitas 原作 A Tale of Dynamic Programming：从状态机与贝尔曼最优性原理出发，经巴拿赫不动点定理、价值迭代、策略迭代与逆向归纳，直至非确定性与随机动态规划。 原文链接：https://iagoleal.com/posts/dynamic-programming/</description>
+      <description>【译文 · 原作：Iago Leal de Freitas / A Tale of Dynamic Programming】从状态机与贝尔曼最优性原理出发，经巴拿赫不动点定理、价值迭代、策略迭代与逆向归纳，一路走至非确定性与随机动态规划。 原文链接：https://iagoleal.com/posts/dynamic-programming/</description>
     </item>
     <item>
       <title>Context 与注意力：一种理解世界的元方法</title>
@@ -21,7 +21,7 @@
       <guid isPermaLink="true">https://shangguan2613.github.io/dendenpages/posts/context-meta/</guid>
       <pubDate>Sun, 17 May 2026 12:00:00 +0800</pubDate>
       <category>原创博客</category>
-      <description>一部关于「有限智能」的通论——从 Context、Attention 与带宽三个定义出发，立下注意力守恒、局部性原理与压缩—检索权衡三大公理，推导至叙事设计、组织管理、人类认知与技术史，最终收敛为十条设计法则。</description>
+      <description>一部关于「有限智能」的通论——从定义与三大公理出发，串联叙事设计、组织管理、人类认知与技术史，最终收敛为十条可检验的设计法则。</description>
     </item>
   </channel>
 </rss>

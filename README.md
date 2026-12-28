@@ -3,15 +3,17 @@
 个人知识备忘与书斋 — **[https://shangguan2613.github.io/dendenpages/](https://shangguan2613.github.io/dendenpages/)**
 
 - **X (Twitter)**：[@zhujiwoo](https://x.com/zhujiwoo)
-- **RSS 订阅**：[`https://shangguan2613.github.io/dendenpages/rss.xml`](https://shangguan2613.github.io/dendenpages/rss.xml)（支持浏览器直接美化预览与标准 RSS 2.0 阅读器自动发现）
+- **RSS 订阅指引**：[https://shangguan2613.github.io/dendenpages/rss/](https://shangguan2613.github.io/dendenpages/rss/)
+- **RSS 2.0 订阅源**：[`https://shangguan2613.github.io/dendenpages/rss.xml`](https://shangguan2613.github.io/dendenpages/rss.xml)
+- **AI Agent 自治维护协议**：[**`AGENTS.md`**](./AGENTS.md)（任何编码 Agent 拿到本仓库按此协议即可端到端发文、翻译、更新订阅、重切字体与验收发布）
 
 ## 站点结构
 
 首页分为三大无框书卷板块：
 
-1. **个人简介**：站点简介、X（`@zhujiwoo`）、GitHub 与一键复制 RSS 订阅链接。
-2. **我的博客**：原创思考与笔记（如 [《Context 与注意力：一种理解世界的元方法》](posts/context-meta/)）。
-3. **收藏译文**：精选他山之石的中文译本（如 [《动态规划的故事》](translations/dynamic-programming/)，译自 Iago Leal de Freitas 原作 *A Tale of Dynamic Programming*）。
+1. **〇一 · 个人简介**：站点简介、X（`@zhujiwoo`）、GitHub 与一键复制 RSS 订阅链接。
+2. **〇二 · 我的博客**：原创思考与笔记（如 [《Context 与注意力：一种理解世界的元方法》](posts/context-meta/)）。
+3. **〇三 · 收藏译文**：精选他山之石的中文译本（如 [《动态规划的故事》](translations/dynamic-programming/)，译自 Iago Leal de Freitas 原作 *A Tale of Dynamic Programming*）。
 
 ## 美学与工程特性
 
@@ -19,19 +21,23 @@
 - **书卷美学融汇**：以清雅松绿学术长文排版（致敬 Iago Leal de Freitas `krkis.css` / `theorems.css`）为视觉核心，融入 [Mei_me_dan](https://github.com/ShangGuan2613/Mei_me_dan) 的去方框化秩序、十瓣松绿圆印、黄金双三角鱼尾分隔、单光源微光、纸折阻尼动效与日/夜双主题护眼模式。
 - **长文阅读体验**：阅读进度发丝线、可折叠自动目录、`§` 章节自链、代码块一键复制、回到顶部墨钮及干净的打印样式。
 
-## 新增文章与更新订阅
-
-1. 在 `posts/<slug>/index.html`（原创）或 `translations/<slug>/index.html`（译文）中新增页面，并在首页 `index.html` 对应板块追加一条列表项。
-2. 在 [`site.json`](site.json) 的 `entries` 中登记该文章元数据。
-3. 运行构建脚本自动更新 `rss.xml` 与汇文正楷全站子集字体：
+## 快速维护命令（人机通用）
 
 ```bash
-# 仅更新 RSS
-python3 scripts/build.py --rss-only
+# 1. 创建新原创博客（或 new_entry.py translation <slug> ... 创建译文）
+python3 scripts/new_entry.py original <slug> \
+  --title "文章标题" \
+  --summary "一句话简介" \
+  --tags "思考 · 笔记"
 
-# 同时更新 RSS 并按最新全文重新子集化汇文正楷
-python3 scripts/build.py --ttf /path/to/汇文正楷.ttf
+# 2. 同步首页列表、/rss/ 页面、rss.xml，并自动重切全站汇文正楷 WOFF2
+python3 scripts/build.py
+
+# 3. 自动化验收（静态 + 漂移 + 断链 + 版权标注 + 字体覆盖 + 无头浏览器实测）
+python3 scripts/verify.py --browser
 ```
+
+完整作业流程与规范见 [`AGENTS.md`](./AGENTS.md)。
 
 ## 版权与致谢
 
