@@ -1,0 +1,34 @@
+{
+  "title": "dendenpages",
+  "subtitle": "个人知识备忘 · 思考、笔记与译文",
+  "description": "dendenpages 个人书斋：记录关于有限智能、数学直觉、系统设计与方法论的原创思考，以及精心译介的他山之石。",
+  "siteUrl": "https://shangguan2613.github.io/dendenpages/",
+  "author": "denden (@zhujiwoo)",
+  "xHandle": "@zhujiwoo",
+  "githubRepo": "https://github.com/ShangGuan2613/dendenpages",
+  "language": "zh-CN",
+  "entries": [
+    {
+      "id": "dynamic-programming",
+      "kind": "translation",
+      "category": "收藏译文",
+      "title": "动态规划的故事（译自 Iago Leal de Freitas）",
+      "path": "translations/dynamic-programming/",
+      "pubDate": "2026-12-28",
+      "originalTitle": "A Tale of Dynamic Programming",
+      "originalAuthor": "Iago Leal de Freitas",
+      "originalUrl": "https://iagoleal.com/posts/dynamic-programming/",
+      "originalDate": "2022-06-25",
+      "summary": "译自 Iago Leal de Freitas 原作 A Tale of Dynamic Programming：从状态机与贝尔曼最优性原理出发，经巴拿赫不动点定理、价值迭代、策略迭代与逆向归纳，直至非确定性与随机动态规划。"
+    },
+    {
+      "id": "context-meta",
+      "kind": "original",
+      "category": "原创博客",
+      "title": "Context 与注意力：一种理解世界的元方法",
+      "path": "posts/context-meta/",
+      "pubDate": "2026-05-17",
+      "summary": "一部关于「有限智能」的通论——从 Context、Attention 与带宽三个定义出发，立下注意力守恒、局部性原理与压缩—检索权衡三大公理，推导至叙事设计、组织管理、人类认知与技术史，最终收敛为十条设计法则。"
+    }
+  ]
+}

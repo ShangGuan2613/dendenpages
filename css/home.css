@@ -1,0 +1,305 @@
+/*
+  ~*~ Homepage Three-Section Editorial Architecture ~*~
+  Zero Nested Boxes (Mei_me_dan) × Serene Pine-Green Letterpress Monograph (krkis)
+  Sections: 〇一 个人简介 · 〇二 原创博客 · 〇三 收藏译文
+*/
+
+.home-main {
+  position: relative;
+  width:    calc(var(--article-width));
+  margin:   0 auto 48px;
+}
+
+/* Single-Source Soft 36° Skylight (subtle atmospheric clarity, zero colliding geometry) */
+.home-skylight {
+  position:       fixed;
+  inset:          0;
+  z-index:        0;
+  pointer-events: none;
+  background:     radial-gradient(
+                    ellipse 64% 48% at 50% 8%,
+                    var(--skylight-tint) 0%,
+                    transparent 72%
+                  );
+}
+
+.home-main,
+#top-bar,
+#bottom-bar {
+  position: relative;
+  z-index:  1;
+}
+
+/* ~*~ Section I · 个人简介 ~*~ */
+
+.home-hero {
+  padding: 5vh 0 1.4rem;
+}
+
+.hero-kicker {
+  margin:         0 0 1rem 0;
+  font-size:      0.9rem;
+  letter-spacing: 0.12em;
+  color:          var(--color-faded);
+  text-align:     left;
+}
+
+.hero-head {
+  display:       flex;
+  align-items:   center;
+  gap:           1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-seal {
+  flex:       0 0 auto;
+  width:      52px;
+  height:     52px;
+  margin:     0;
+  cursor:     pointer;
+  transition: transform var(--duration-calm) var(--ease-fluid);
+}
+
+.hero-seal:hover {
+  transform: rotate(36deg);
+}
+
+.hero-title-group h1 {
+  margin:         0;
+  text-align:     left;
+  font-size:      clamp(1.95rem, 1.45rem + 1.5vw, 2.55rem);
+  font-weight:    400;
+  letter-spacing: 0.06em;
+  line-height:    1.2;
+}
+
+.hero-tagline {
+  margin:         0.3rem 0 0 0;
+  font-size:      1rem;
+  color:          var(--color-faded);
+  letter-spacing: 0.06em;
+  text-align:     left;
+}
+
+.section-kicker {
+  display:        flex;
+  align-items:    baseline;
+  gap:            0.65rem;
+  margin-top:     0;
+  margin-bottom:  1.15rem;
+  font-size:      1.26rem;
+  font-weight:    600;
+  letter-spacing: 0.06em;
+  color:          var(--ink-strong);
+}
+
+.section-num {
+  font-size:      0.86rem;
+  font-weight:    400;
+  color:          var(--color-accent);
+  letter-spacing: 0.14em;
+}
+
+.section-sub {
+  font-size:      0.86rem;
+  font-weight:    400;
+  color:          var(--color-faded);
+  margin-left:    auto;
+  letter-spacing: 0.04em;
+}
+
+.bio-copy {
+  margin-bottom: 1.45rem;
+  color:         var(--color-typography);
+}
+
+/* Borderless Social & Subscribe Row */
+.social-strip {
+  display:     flex;
+  flex-wrap:   wrap;
+  align-items: center;
+  gap:         0.55rem 1.5rem;
+  padding-top: 0.35rem;
+  font-size:   0.95rem;
+}
+
+.social-link {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             0.42rem;
+  color:           var(--ink-secondary);
+  text-decoration: none;
+  padding-bottom:  2px;
+  border-bottom:   1px solid transparent;
+  transition:      color var(--duration-fast) var(--ease-tactile),
+                   border-color var(--duration-base) var(--ease-fluid);
+}
+
+.social-link svg {
+  width:  16px;
+  height: 16px;
+  margin: 0;
+  flex:   0 0 auto;
+}
+
+.social-link:hover {
+  color:        var(--color-accent);
+  border-color: var(--link-underline);
+}
+
+.social-copy-btn {
+  appearance:     none;
+  border:         none;
+  background:     transparent;
+  font-family:    var(--font-base);
+  font-size:      0.92rem;
+  color:          var(--color-faded);
+  cursor:         pointer;
+  padding:        0 0 2px 0;
+  border-bottom:  1px dashed var(--hairline);
+  transition:     color var(--duration-fast) var(--ease-tactile),
+                  border-color var(--duration-fast) var(--ease-tactile);
+}
+
+.social-copy-btn:hover {
+  color:        var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ~*~ Sections II & III · Editorial Entry Lists (Zero Nested Boxes) ~*~ */
+
+.home-section {
+  scroll-margin-top: 2rem;
+}
+
+ol.entry-list {
+  list-style: none;
+  margin:     0;
+  padding:    0;
+}
+
+ol.entry-list > li {
+  margin:        0;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+
+ol.entry-list > li:first-child {
+  border-top: 1px solid var(--hairline-soft);
+}
+
+.entry-link {
+  display:         block;
+  position:        relative;
+  padding:         1.15rem 0.2rem 1.2rem;
+  text-decoration: none !important;
+  color:           inherit;
+}
+
+/* Smooth damped underline sweep inspired by Iago's post-list × Mei_me_dan easing */
+.entry-link::after {
+  content:          "";
+  position:         absolute;
+  left:             0;
+  bottom:           -1px;
+  height:           1.5px;
+  width:            0;
+  background-color: var(--color-accent);
+  opacity:          0.85;
+  transition:       width 460ms var(--ease-fluid);
+  pointer-events:   none;
+}
+
+.entry-link:hover::after,
+.entry-link:focus-visible::after {
+  width: 62%;
+}
+
+.entry-row {
+  display:         flex;
+  align-items:     baseline;
+  justify-content: space-between;
+  gap:             1rem;
+}
+
+.entry-title {
+  font-size:      1.18rem;
+  font-weight:    600;
+  color:          var(--ink-strong);
+  letter-spacing: 0.02em;
+  line-height:    1.45;
+  transition:     color var(--duration-fast) var(--ease-tactile),
+                  transform var(--duration-base) var(--ease-fluid);
+}
+
+.entry-link:hover .entry-title {
+  color:     var(--color-accent);
+  transform: translateX(3px);
+}
+
+.entry-date {
+  flex:        0 0 auto;
+  font-family: var(--font-code);
+  font-size:   0.82rem;
+  color:       var(--color-faded);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.entry-desc {
+  margin:      0.42rem 0 0 0;
+  font-size:   0.94rem;
+  line-height: 1.72;
+  color:       var(--ink-secondary);
+  text-align:  left;
+}
+
+.entry-meta {
+  margin-top:     0.45rem;
+  display:        flex;
+  flex-wrap:      wrap;
+  align-items:    center;
+  gap:            0.35rem 0.9rem;
+  font-size:      0.84rem;
+  color:          var(--color-faded);
+  letter-spacing: 0.02em;
+}
+
+.entry-tag {
+  color: var(--color-accent);
+}
+
+@media (max-width: 540px) {
+  .entry-row {
+    flex-direction: column;
+    gap:            0.2rem;
+  }
+
+  .hero-head {
+    gap: 0.9rem;
+  }
+
+  .hero-seal {
+    width:  44px;
+    height: 44px;
+  }
+}
+
+/* ~*~ 404 Page Styling ~*~ */
+
+.not-found {
+  text-align: center;
+  padding:    12vh 0 6vh;
+}
+
+.not-found h1 {
+  font-size:      clamp(2.4rem, 1.5rem + 3vw, 3.6rem);
+  font-weight:    400;
+  margin-bottom:  1rem;
+  letter-spacing: 0.1em;
+}
+
+.not-found p {
+  text-align:    center;
+  color:         var(--ink-secondary);
+  margin-bottom: 2rem;
+}

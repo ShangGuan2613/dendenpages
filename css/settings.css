@@ -1,0 +1,101 @@
+/*
+  ~*~ dendenpages Design Settings ~*~
+  Core aesthetic anchored on serene pine-green mathematical monograph typography
+  (adapted from Iago Leal de Freitas's krkis.css), harmonized with Mei_me_dan's
+  letterpress 汇文正楷 craft, borderless single-source light, and damped motion physics.
+*/
+
+:root {
+  /* Palette — Day (Warm Off-White Paper × Pine-Soot Ink × Forest Pine Accent) */
+  --color-background: #fdfdfd;
+  --bg-surface:       #f7f9f7;
+  --bg-notice:        hsla(139, 49%, 92%, 0.42);
+  --color-typography: #222222;
+  --ink-strong:       #141414;
+  --ink-secondary:    #4f4f4f;
+  --color-faded:      hsl(0 0% 52%);
+
+  --color-accent:     hsl(146 48% 29%);
+  --color-lightning:  hsl(139 49% 68%);
+  --color-crystal:    hsl(139 45% 82%);
+  --color-super:      hsl(139 49% 92%);
+  --color-attention:  hsl(188 49% 55%);
+  --color-opposite:   hsl(39 100% 50%);
+
+  --hairline:         rgba(34, 34, 34, 0.14);
+  --hairline-soft:    rgba(34, 34, 34, 0.08);
+  --link-underline:   hsla(146, 48%, 29%, 0.34);
+  --code-inline-bg:   hsla(139, 49%, 92%, 0.48);
+  --skylight-tint:    hsla(146, 42%, 42%, 0.055);
+  --table-shadow:     0 2px 10px rgba(0, 0, 0, 0.06);
+
+  /* Layout & Book Measure */
+  --base-padding:     16px;
+  --article-width:    min(40rem, 100vw - 32px); /* ~35 CJK chars per line */
+
+  /* Letterpress Typography */
+  --font-base:        'Huiwen-ZhengKai', 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Songti SC', serif;
+  --font-heading:     'Huiwen-ZhengKai', 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Songti SC', serif;
+  --font-code:        'IBM Plex Mono', 'SFMono-Regular', Menlo, Consolas, Monaco, 'Huiwen-ZhengKai', monospace;
+
+  --font-size-base:   1.125rem; /* 18px: balanced optical size for 汇文正楷 */
+  --font-size-small:  0.9rem;
+
+  /* Mei_me_dan Origami & Mortise Damping Physics (Zero Bounce) */
+  --ease-fluid:       cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile:     cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast:    180ms;
+  --duration-base:    360ms;
+  --duration-calm:    640ms;
+}
+
+/* Night Mode — Lamp-Lit Obsidian Paper (inspired by Mei_me_dan) */
+[data-theme="dark"] {
+  --color-background: #161513;
+  --bg-surface:       #1e1d1a;
+  --bg-notice:        hsla(146, 32%, 22%, 0.34);
+  --color-typography: #e8e2d7;
+  --ink-strong:       #f5f0e6;
+  --ink-secondary:    #b3aca0;
+  --color-faded:      #8c8579;
+
+  --color-accent:     hsl(148 44% 58%);
+  --color-lightning:  hsl(146 36% 42%);
+  --color-crystal:    hsl(146 28% 30%);
+  --color-super:      hsla(146, 36%, 32%, 0.38);
+  --color-attention:  hsl(188 54% 66%);
+  --color-opposite:   hsl(39 90% 60%);
+
+  --hairline:         rgba(232, 226, 215, 0.16);
+  --hairline-soft:    rgba(232, 226, 215, 0.08);
+  --link-underline:   hsla(148, 44%, 58%, 0.38);
+  --code-inline-bg:   hsla(146, 28%, 26%, 0.42);
+  --skylight-tint:    hsla(148, 44%, 52%, 0.075);
+  --table-shadow:     0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ~*~ Local Self-Hosted Webfonts (Zero External CDN Dependency) ~*~ */
+
+@font-face {
+  font-family:  'Huiwen-ZhengKai';
+  src:          url('../fonts/Huiwen-ZhengKai-subset.woff2') format('woff2');
+  font-weight:  400;
+  font-style:   normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family:  'IBM Plex Mono';
+  src:          url('../fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight:  400;
+  font-style:   normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family:  'IBM Plex Mono';
+  src:          url('../fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  font-weight:  500;
+  font-style:   normal;
+  font-display: swap;
+}

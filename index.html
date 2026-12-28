@@ -1,72 +1,198 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dendenpages</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #fff;
-        }
-        .container {
-            max-width: 720px;
-            margin: 0 auto;
-            padding: 40px 24px;
-        }
-        h1 {
-            font-size: 1.8em;
-            margin-bottom: 8px;
-        }
-        h2 {
-            font-size: 1.3em;
-            margin-top: 40px;
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #eee;
-        }
-        p {
-            margin: 8px 0;
-        }
-        ul {
-            padding-left: 20px;
-        }
-        li {
-            margin-bottom: 6px;
-        }
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-        a:hover {
-            text-decoration: underline;
-        }
-        .subtitle {
-            color: #666;
-            font-size: 0.95em;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>dendenpages</h1>
-        <p class="subtitle">个人知识备忘</p>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="author" content="denden (@zhujiwoo)" />
+    <meta name="description" content="dendenpages — 个人知识备忘与书斋：收录原创思考笔记，以及精心译介的数学、计算与系统经典长文。" />
+    <title>dendenpages · 个人知识备忘与书斋</title>
 
-        <h2>👤 个人简介</h2>
-        <p>这里是我的个人站点，用于记录和分享一些思考与笔记。</p>
+    <link rel="canonical" href="https://shangguan2613.github.io/dendenpages/" />
+    <link rel="alternate" type="application/rss+xml" href="https://shangguan2613.github.io/dendenpages/rss.xml" title="dendenpages RSS 订阅" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23266d45'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fdfdfd' font-family='serif' font-size='34'%3E%E7%AC%94%3C/text%3E%3C/svg%3E" />
 
-        <h2>📝 博客导航</h2>
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content="dendenpages" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shangguan2613.github.io/dendenpages/" />
+    <meta property="og:title" content="dendenpages · 个人知识备忘与书斋" />
+    <meta property="og:description" content="记录关于有限智能、数学原理、系统设计与方法论的思考笔记，以及精心译介的他山之石。" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@zhujiwoo" />
+    <meta name="twitter:title" content="dendenpages · 个人知识备忘与书斋" />
+    <meta name="twitter:description" content="个人知识备忘与书斋：原创思考笔记与经典译文。" />
+
+    <!-- Prevent theme flash -->
+    <script>(function(){try{var t=localStorage.getItem("dendenpages-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+    <link rel="stylesheet" href="css/krkis.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <script defer="" src="js/site.js"></script>
+  </head>
+  <body>
+    <div class="home-skylight" aria-hidden="true"></div>
+
+    <aside class="vertical-folio" aria-hidden="true">
+      <svg width="10" height="16" viewBox="0 0 20 32" fill="none">
+        <polygon points="10,14 2,2 18,2" fill="var(--color-accent)" opacity="0.72" />
+        <polygon points="10,18 2,30 18,30" fill="var(--color-faded)" opacity="0.48" />
+      </svg>
+      <span>dendenpages · 个人书斋</span>
+    </aside>
+
+    <header id="top-bar">
+      <nav aria-label="主导航">
         <ul>
-            <li>
-                <a href="context_meta.html">
-                    Context 与注意力：一种理解世界的元方法
-                </a>
-            </li>
+          <li class="home-button">
+            <a href="./" class="brand-link" aria-current="page">
+              <svg class="brand-seal-svg" data-decagonal-seal="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+              <span>dendenpages</span>
+            </a>
+          </li>
+          <li><a href="#about">简介</a></li>
+          <li><a href="#posts">博客</a></li>
+          <li><a href="#translations">译文</a></li>
+          <li><button type="button" class="ink-trigger" data-theme-toggle="1">夜间</button></li>
+          <li>
+            <a href="rss/" class="rss-link" title="RSS 订阅" aria-label="RSS 订阅">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <title>RSS Feed</title>
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <circle cx="5" cy="19" r="1"></circle>
+              </svg>
+            </a>
+          </li>
         </ul>
-    </div>
-</body>
+      </nav>
+    </header>
+
+    <main id="main-content" class="home-main">
+      <!-- 〇一 · 个人简介 -->
+      <section id="about" class="home-section home-hero" aria-labelledby="heading-about">
+        <p class="hero-kicker"><span class="section-num">〇一</span> · 个人简介</p>
+        <div class="hero-head">
+          <svg class="hero-seal" data-decagonal-seal="1" viewBox="-50 -50 100 100" role="img" aria-label="十瓣松绿圆印（轻触旋动）" title="轻触旋动 36°"></svg>
+          <div class="hero-title-group">
+            <h1 id="heading-about">dendenpages</h1>
+            <p class="hero-tagline">个人知识备忘 · 思考、笔记与译文</p>
+          </div>
+        </div>
+
+        <p class="bio-copy">
+          这里是我的个人书斋，用于记录和分享关于有限智能、数学直觉、系统设计与方法论的长期思考，也收录我喜爱的经典技术长文与中文译本。力求字句清朗、版面从容，久读而不觉疲惫。
+        </p>
+
+        <div class="social-strip" aria-label="社交与订阅链接">
+          <a class="social-link" href="https://x.com/zhujiwoo" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            <span>@zhujiwoo</span>
+          </a>
+
+          <a class="social-link" href="https://github.com/ShangGuan2613" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+            </svg>
+            <span>@ShangGuan2613</span>
+          </a>
+
+          <a class="social-link" href="rss/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11a9 9 0 0 1 9 9"></path>
+              <path d="M4 4a16 16 0 0 1 16 16"></path>
+              <circle cx="5" cy="19" r="1"></circle>
+            </svg>
+            <span>RSS 订阅</span>
+          </a>
+
+          <button
+            type="button"
+            class="social-copy-btn"
+            data-copy-text="https://shangguan2613.github.io/dendenpages/rss.xml"
+            data-copy-msg="已复制 RSS 订阅地址">
+            复制订阅链接
+          </button>
+        </div>
+      </section>
+
+      <!-- 黄金双三角鱼尾分隔 -->
+      <div class="fishtail-divider" aria-hidden="true">
+        <span class="fishtail-rule"></span>
+        <svg class="fishtail-mark" width="22" height="14" viewBox="0 0 24 16" fill="none">
+          <polygon points="12,7 4,1 20,1" fill="var(--color-accent)" opacity="0.72" />
+          <polygon points="12,9 4,15 20,15" fill="var(--color-faded)" opacity="0.45" />
+        </svg>
+        <span class="fishtail-rule"></span>
+      </div>
+
+      <!-- 〇二 · 我自己的博客 -->
+      <section id="posts" class="home-section" aria-labelledby="heading-posts">
+        <h2 id="heading-posts" class="section-kicker">
+          <span class="section-num">〇二</span>
+          <span>我的博客</span>
+          <span class="section-sub">原创思考与笔记</span>
+        </h2>
+
+        <ol class="entry-list">
+          <li>
+            <a class="entry-link" href="posts/context-meta/">
+              <div class="entry-row">
+                <span class="entry-title">Context 与注意力：一种理解世界的元方法</span>
+                <time class="entry-date" datetime="2026-05-17">2026.05.17</time>
+              </div>
+              <p class="entry-desc">一部关于「有限智能」的通论——从定义与三大公理出发，串联叙事设计、组织管理、人类认知与技术史，最终收敛为十条可检验的设计法则。</p>
+              <div class="entry-meta">
+                <span class="entry-tag">原创</span>
+                <span>方法论 · 认知与系统</span>
+                <span>约 12 分钟阅读</span>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 黄金双三角鱼尾分隔 -->
+      <div class="fishtail-divider" aria-hidden="true">
+        <span class="fishtail-rule"></span>
+        <svg class="fishtail-mark" width="22" height="14" viewBox="0 0 24 16" fill="none">
+          <polygon points="12,7 4,1 20,1" fill="var(--color-accent)" opacity="0.72" />
+          <polygon points="12,9 4,15 20,15" fill="var(--color-faded)" opacity="0.45" />
+        </svg>
+        <span class="fishtail-rule"></span>
+      </div>
+
+      <!-- 〇三 · 我收藏翻译的别人的博客 -->
+      <section id="translations" class="home-section" aria-labelledby="heading-translations">
+        <h2 id="heading-translations" class="section-kicker">
+          <span class="section-num">〇三</span>
+          <span>收藏译文</span>
+          <span class="section-sub">他山之石，译以自省</span>
+        </h2>
+
+        <ol class="entry-list">
+          <li>
+            <a class="entry-link" href="translations/dynamic-programming/">
+              <div class="entry-row">
+                <span class="entry-title">动态规划的故事</span>
+                <time class="entry-date" datetime="2026-12-28">2026.12.28</time>
+              </div>
+              <p class="entry-desc">从状态机与贝尔曼最优性原理出发，经巴拿赫不动点定理、价值迭代、策略迭代与逆向归纳，一路走至非确定性与随机动态规划。</p>
+              <div class="entry-meta">
+                <span class="entry-tag">译文</span>
+                <span>原作：Iago Leal de Freitas · <em lang="en">A Tale of Dynamic Programming</em>（2022.06.25）</span>
+                <span>约 20 分钟阅读</span>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer id="bottom-bar">
+      <span>&copy; dendenpages · X <a href="https://x.com/zhujiwoo" target="_blank" rel="noopener noreferrer">@zhujiwoo</a> · <a href="https://github.com/ShangGuan2613/dendenpages">GitHub</a> · <a href="rss/">RSS 订阅</a></span><br />
+      <span>字格：汇文正楷（开源免费商用） · 公式：<a href="https://katex.org">KaTeX</a> · 版面致敬 <a href="https://iagoleal.com">Iago Leal</a> 与 <a href="https://github.com/ShangGuan2613/Mei_me_dan">Mei_me_dan</a></span>
+    </footer>
+  </body>
 </html>

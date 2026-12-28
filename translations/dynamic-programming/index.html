@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+  <head prefix="og: https://ogp.me/ns#">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="author" content="Iago Leal de Freitas" />
+    <meta name="dcterms.date" content="2022-06-25" />
+    <meta name="keywords" content="动态规划, 马尔可夫决策过程, 强化学习, dynamic-programming, markov-decision-processes, reinforcement-learning" />
+    <meta name="description" content="从解析文本到控制机器人，动态规划无处不在。让我们一同探索它的运作原理、所能解决的问题及其核心算法。（译自 Iago Leal de Freitas 原作 A Tale of Dynamic Programming）" />
+    <title>动态规划的故事（译自 Iago Leal de Freitas） | dendenpages</title>
+
+    <!-- Original canonical page -->
+    <link rel="canonical" href="https://iagoleal.com/posts/dynamic-programming/" />
+    <!-- Feeds -->
+    <link rel="alternate" type="application/rss+xml" href="https://shangguan2613.github.io/dendenpages/rss.xml" title="dendenpages RSS 订阅" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23266d45'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fdfdfd' font-family='serif' font-size='34'%3E%E5%8A%A8%3C/text%3E%3C/svg%3E" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:site_name" content="dendenpages · 收藏译文" />
+    <meta property="og:url" content="https://shangguan2613.github.io/dendenpages/translations/dynamic-programming/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:article:published_time" content="2022-06-25" />
+    <meta property="og:title" content="动态规划的故事（A Tale of Dynamic Programming 中文译本）" />
+    <meta property="og:description" content="从解析文本到控制机器人，动态规划无处不在。让我们一同探索它的运作原理、所能解决的问题及其核心算法。" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:creator" content="@zhujiwoo" />
+    <meta name="twitter:title" content="动态规划的故事（中文译本）" />
+    <meta name="twitter:description" content="从解析文本到控制机器人，动态规划无处不在。译自 Iago Leal de Freitas 原作 A Tale of Dynamic Programming。" />
+
+    <!-- Prevent theme flash -->
+    <script>(function(){try{var t=localStorage.getItem("dendenpages-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+    <!-- Unified site styles -->
+    <link rel="stylesheet" href="../../css/krkis.css" />
+    <link rel="stylesheet" href="../../css/theorems.css" />
+    <script defer="" src="../../js/site.js"></script>
+
+    <!-- Local vendored KaTeX 0.16.11 (zero external CDN dependency) -->
+    <link rel="stylesheet" href="../../vendor/katex/katex.min.css" />
+    <script defer="" src="../../vendor/katex/katex.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var mathElements = document.getElementsByClassName("math");
+        var macros = {
+          "\\argmin": "\\operatorname*{arg\\,min}",
+          "\\N": "\\mathbb{N}"
+        };
+        for (var i = 0; i < mathElements.length; i++) {
+          var texText = mathElements[i].firstChild;
+          if (mathElements[i].tagName === "SPAN" && texText) {
+            katex.render(texText.data, mathElements[i], {
+              displayMode: mathElements[i].classList.contains("display"),
+              throwOnError: false,
+              strict: false,
+              macros: macros,
+              fleqn: false
+            });
+          }
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <aside class="vertical-folio" aria-hidden="true">
+      <svg width="10" height="16" viewBox="0 0 20 32" fill="none">
+        <polygon points="10,14 2,2 18,2" fill="var(--color-accent)" opacity="0.72" />
+        <polygon points="10,18 2,30 18,30" fill="var(--color-faded)" opacity="0.48" />
+      </svg>
+      <span>dendenpages · 收藏译文</span>
+    </aside>
+
+    <header id="top-bar">
+      <nav aria-label="主导航">
+        <ul>
+          <li class="home-button">
+            <a href="../../" class="brand-link">
+              <svg class="brand-seal-svg" data-decagonal-seal="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+              <span>dendenpages</span>
+            </a>
+          </li>
+          <li><a href="../../#posts">博客</a></li>
+          <li><a href="../../#translations" aria-current="page">译文</a></li>
+          <li><a href="https://iagoleal.com/posts/dynamic-programming/" target="_blank" rel="noopener noreferrer">英文原文</a></li>
+          <li><button type="button" class="ink-trigger" data-theme-toggle="1">夜间</button></li>
+          <li>
+            <a href="../../rss/" class="rss-link" title="RSS 订阅" aria-label="RSS 订阅">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <title>RSS Feed</title>
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <circle cx="5" cy="19" r="1"></circle>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <article class="post">
+        <header id="title-block-header">
+          <p class="post-kicker">收藏译文 · 动态规划</p>
+          <hgroup class="subheading">
+            <h1 class="title">动态规划的故事</h1>
+          </hgroup>
+          <p class="date">原作 2022 年 6 月 25 日 · <span class="nowrap">Iago Leal de Freitas</span> · 约 20 分钟阅读</p>
+        </header>
+
+        <div class="Aside translation-notice">
+          <p><strong>原作者标注与译本说明</strong>：本文译自 <a href="https://iagoleal.com/about/" target="_blank" rel="noopener noreferrer">Iago Leal de Freitas</a> 撰写并于 2022 年 6 月 25 日发表的英文博客文章 <a href="https://iagoleal.com/posts/dynamic-programming/" target="_blank" rel="noopener noreferrer"><em lang="en">A Tale of Dynamic Programming</em></a>（原站点源码托管于 <a href="https://github.com/iagoleal/iagoleal.github.io" target="_blank" rel="noopener noreferrer">iagoleal/iagoleal.github.io</a>）。原文内容、图示与动画版权均归原作者所有；本页面为收录于 <a href="../../">dendenpages</a> 的非官方中文译本，保留原页面的排版结构与交互图示，采用开源免费商用的「汇文正楷」排印。</p>
+        </div>
+
+        <div id="auto-toc"></div>
+
+        <p>如果我告诉你，在图中寻找最短路径、训练神经网络时计算梯度，以及解析上下文无关文法所用的那些最常见算法，本质上都是同一条原理的具体实现，你会怎么想？这条原理被称为<em>动态规划</em>（dynamic programming），它正是数学中那类绝佳典范之一：一条质朴的原理，却能在众多领域绽放出深邃的结论。事实上，就在这开篇第一段，我们便可以用动态规划的创立者理查德·贝尔曼（Richard Bellman）自己的话来概括这一思想：</p>
+        <blockquote>
+          <p>最优策略具有如下性质：无论初始状态与初始决策是什么，余下的决策对于由首次决策所导致的状态而言，都必须构成一个最优策略。</p>
+        </blockquote>
+        <p>我得承认，尽管我在各种不同的语境下一次次邂逅动态规划，但花了很长时间才终于“豁然开朗”，意识到它们其实是一回事。学习算法与数据结构时，它是一种基于记忆化（memoization）的技巧：先求解较简单的子问题，再把结果存下来留作后用，从而加速某些算法。后来在工作中，我主要处理长期调度问题中的大量线性规划求解。<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>我们使用的核心算法叫做<em>随机对偶动态规划</em>（Stochastic Dual Dynamic Programming），乍看之下与算法课上学过的编程技巧似乎相去甚远。再后来，基于模型的强化学习中最主要的方法之一也叫动态规划，而它看上去又与前面那两种形态大相径庭。</p>
+        <p>那么，这究竟是怎么一回事？难道大家纷纷给自己的算法起名“动态规划”，仅仅是因为这名字听起来很酷吗？<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>其实不然，确实有一套共同的原理贯穿于所有这些实例之中——上至火箭轨道规划，下至 TeX 的自动断行排版，诸如此类，<a href="https://en.wikipedia.org/wiki/Dynamic_programming#Algorithms_that_use_dynamic_programming">不胜枚举</a>。</p>
+        <p>我想邀请你踏上一场穿越数学诸多疆域的旅程。我们将从自动机出发，一路走过马尔可夫链、动力系统、线性规划乃至度量空间，最终抵达最优控制的领地。请坐稳扶好，尽情享受这段旅途吧！</p>
+
+        <h2 id="on-decision-making-and-state-machines">决策与状态机</h2>
+        <p>在正式深入动态规划之前，我们得先建立几个基本概念。毕竟，在学习解题方法之前，先弄清楚自己究竟打算解决哪些问题，总是更明智的，对吧？</p>
+        <p>为了引出动机，让我们从我非常喜欢的东西聊起：复古横版平台跳跃游戏。在我们假想的这款游戏里——它绝对不是关于某位意大利水管工的——游戏角色默认处于原地待机（idle）状态，什么也不做。但只要玩家按下手柄上的按键，就可以指挥角色做出几种动作：射击（attack）、跳跃（jump）或行走（walk）。当然，每一个动作都会在屏幕上触发相应的动画。颇具《生化危机》复古风格的是，这款游戏只允许角色在待机时开枪射击，并且在跳跃落地后必须先回到待机状态，才能执行其他任何动作——不妨把这想象成坠落后重新找回身体平衡所需的时间。用文字描述这些规则或许显得颇为繁琐，好在计算机科学系的聪明人们早就发明了一种图示，能把这些状态之间的转换清晰明了地呈现出来。</p>
+        <figure>
+          <object data="assets/state-machine.svg" type="image/svg+xml">
+            浏览器不支持 SVG 显示。
+          </object>
+        </figure>
+        <p>上面这个模型正是一种叫做<em>状态机</em>（state machine）的结构——如果你偏爱希腊词源，也可以称它为<em>自动机</em>（automata）。角色可能处于 4 种状态（待机 <code>idle</code>、射击 <code>firing</code>、行走 <code>walking</code>、跳跃 <code>jumping</code>）之一，而在每一种状态下，都有一组可供选择的动作，用于将当前状态转移到下一状态。更抽象地说，自动机是一个可以处于若干<em>状态</em> <span class="math inline">s \in \mathcal{S}</span> 之中的系统；在每一个状态下，你都可以从一组<em>动作</em> <span class="math inline">a \in \mathcal{A}(s)</span> 中进行选择。每当你采取一个动作，系统就会依照一个<em>转移函数</em>（transition function）切换到一个新状态：</p>
+        <p><span class="math display">T : (s : \mathcal{S}) \times \mathcal{A}(s) \to \mathcal{S}.</span></p>
+        <p>遗憾的是，世上向来没有免费的午餐。一般而言，每当人们在状态 <span class="math inline">s</span> 采取动作 <span class="math inline">a</span> 时，都必须付出一定的<em>代价</em>（cost），它同样可以恰当地建模为另一个函数：</p>
+        <p><span class="math display">c : (s : \mathcal{S}) \times \mathcal{A}(s) \to \mathbb{R}.</span></p>
+        <p>视具体场景而定，这个代价可以是真实的金钱开销（在经济学语境下），可以是总路程或耗时（在路径规划中），甚至可以是负代价——也就是代表某种奖励（reward）。</p>
+
+        <h3 id="the-dynamics-of-decision-making">决策的动力学</h3>
+        <p>反复迭代转移函数 <span class="math inline">T</span>，便为我们的系统建立起了动力学演化规律：从初始状态 <span class="math inline">s_0</span> 出发，依次采取一系列动作 <span class="math inline">\{a_t\}</span>，我们就在状态空间上生成了一条轨迹：</p>
+        <p><span class="math display">
+        s_{t+1} = T(s_t, a_t).
+        </span></p>
+        <p>从这一视角来看，我们的状态机又被称为<em>可控动力系统</em>（controllable dynamical systems）或<em>决策过程</em>（decision processes）——又多了几个听起来很酷的名词供你收入囊中。</p>
+        <p>可以说，一个状态封装了你做出动作选择所需的全部系统信息，而无需关心先前的历史或所处的时间步。诚然，如果还有任何其他因素会影响你的选择，你完全可以不失一般性地将该过程建模为一个更大的自动机，把那些额外信息一并纳入状态之中。于是，控制一个动力系统便归结为为每一个状态挑选一个合法动作，也就是确定一个函数：</p>
+        <p><span class="math display">\pi : (s : \mathcal{S}) \to \mathcal{A}(s).</span></p>
+        <p>文献中称之为<em>策略</em>（policy），恰如政府采取各项政策措施来调控国家状态一般。</p>
+        <p>从状态 <span class="math inline">s_0</span> 出发并遵循某一策略 <span class="math inline">\pi</span>，便会得到一个无需再人为挑选控制的确定性动力系统：</p>
+        <p><span class="math display">
+        s_{t+1} = T(s_t, \pi(s_t)).
+        </span></p>
+        <p>相应地，这一动力学过程在每个时间步都会产生代价 <span class="math inline">c(s_t, \pi(s_t))</span>。我们原本可以把策略 <span class="math inline">\pi</span> 的总代价直接定义为这些代价之和，不过这里还有一个细节值得留意。假设因为某种缘故，你手头拮据，不得不借一笔贷款来支付账单。在这样捉襟见肘的处境下，你更愿意今天就把钱还上，还是明年再还？</p>
+        <p>现实中往往存在通货膨胀或利率等因素，使得未来代价的实际价值不同于其名义价值。这促使我们引入一个依赖于具体问题的<em>折扣因子</em>（discount factor）<span class="math inline">\gamma \in [0, 1]</span>，用来刻画代价随时间推移的折减程度。遵循某一策略 <span class="math inline">\pi</span> 的总代价，便是沿该策略产生的所有经恰当折现后的代价之和。我们将与策略 <span class="math inline">\pi</span> 相关联的<em>价值函数</em>（value function）<span class="math inline">v^\pi : \mathcal{S} \to \mathbb{R}</span> 定义为从给定状态出发的总代价：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        v^\pi(s) = &amp; c(s_0, \pi(s_0)) + \gamma c(s_1, \pi(s_1)) + \gamma^2 c(s_2, \pi(s_2)) + \ldots \\
+          \text{其中}  &amp; s_0     = s, \\
+                       &amp; s_{t+1} = T(s_t, \pi(s_t)).
+        \end{array}
+        </span></p>
+        <p>除了现实层面的经济含义之外，折扣因子 <span class="math inline">\gamma</span> 在数学分析的视角下同样扮演着举足轻重的角色。只要 <span class="math inline">|\gamma| &lt; 1</span> 且代价一致有界（例如当动作空间有限时便是如此），我们就能保证定义 <span class="math inline">v^\pi</span> 的级数对于任意动作选择和任意初始状态都收敛。也就是说，假设存在常数 <span class="math inline">M &gt; 0</span> 使得</p>
+        <p><span class="math display">\forall s \in \mathcal{S},\, a \in \mathcal{A}(s),\, |c(s, a)| \le M.</span></p>
+        <p>这就用一个不会发散的几何级数界定了总代价：</p>
+        <p><span class="math display">
+        \sum\limits_{t=0}^\infty \gamma^{t}|c(s_t, a_t)| \le \sum\limits_{t=0}^\infty \gamma^{t} M \le \frac{M}{1 - \gamma},
+        </span></p>
+        <p>从而确保价值函数是良定义的。</p>
+
+        <h3 id="optimal-decisions">最优决策</h3>
+        <p>既然面前摆着多条可选的行动路线，我们自然要追问：哪一条才是最好的？编写程序让机器人逃出迷宫时，你希望它耗费的时间最少；操纵宇宙飞船飞向月球时，务必确保它消耗的燃料最少；在酒吧干架时，你希望在自己负伤最少的前提下放倒对手。归根结底，最优策略就是在通盘考量<em>全部时间</em>——既顾及当下，也权衡未来后果——之后总代价最小的那个策略。举例来说，有时某个策略在初始状态付出的代价更高，却能把我们送入更有利的后续状态，因此从全局看反而更胜一筹。如此一来，我们的问题便顺理成章地归结为寻找<em>最优策略</em>（optimal policies）：</p>
+        <blockquote>
+          <p>从状态 <span class="math inline">s</span> 出发，寻找一个使随时间累积的总代价最小的策略 <span class="math inline">\pi</span>。</p>
+        </blockquote>
+        <p>等价地，用数学语言表述就是：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        \min\limits_\pi v^\pi(s) =
+          \min\limits_{a_t} &amp; \sum\limits_{t=0}^\infty \gamma^{t}c(s_t, a_t) \\
+          \textrm{s.t.}     &amp; s_0     = s, \\
+                            &amp; s_{t+1} = T(s_t, a_t), \\
+                            &amp; a_t \in \mathcal{A}(s_t).
+        \end{array}
+        </span></p>
+        <p>眼下，这看起来或许像是一个庞大又唬人的优化问题，但实际上它蕴含着大量可供利用的内在结构。这正是下一节的主题。不过在继续之前，我们先稍微岔开一点，看看如何把一些经典问题放进这个决策框架里来建模。</p>
+
+        <h4 id="example-shortest-path-in-a-graph">例子：图中的最短路径</h4>
+        <p>假设你正待在故乡，忽然收到朋友发来的消息，说秘鲁库斯科（Cuzco）此刻正有一群会唱歌的羊驼。你又将信将疑又按捺不住好奇，于是立刻跨上最心爱的自行车，启程奔向库斯科。不巧的是，你家和库斯科之间没有直达的自行车道，这意味着你必须规划一条途经其他城市的路线。更要命的是，这群羊驼随时可能停止歌唱，重新回归它们在群山间埋头吃草的日常。于是你下定决心，一定要走最短的路径赶往库斯科。</p>
+        <p>上述情形正是一个“求图中最短路径”的实例。在这个模型里，我们用图中的节点代表每一座城市，用带权边代表两座城市之间的直达道路，而边权就是路程距离。从家出发前往库斯科，就等价于在图中寻找连接这两个节点且总距离最短的路径。</p>
+        <p>把这种图论描述翻译成一个决策过程，简直再直白不过了：</p>
+        <ul>
+          <li><strong>状态</strong>：图中的各个节点。</li>
+          <li>状态 <span class="math inline">s</span> 下的<strong>动作</strong>：从 <span class="math inline">s</span> 出发指向其他节点的边。</li>
+          <li><strong>转移</strong>：该条边的另一端节点。也就是说，给定一条边 <span class="math inline">s \to s'</span>，有 <span class="math inline">T(s, s \to s') = s'</span>。</li>
+          <li><strong>代价</strong>：<span class="math inline">c(s, a)</span> 是边 <span class="math inline">a</span> 的权重——即穿越这条边所花的时间。</li>
+        </ul>
+        <p>寻找从 <span class="math inline">s</span> 到 <span class="math inline">z</span> 的最短路径，就等同于将初始状态设为 <span class="math inline">s</span>，并令 <span class="math inline">z</span> 成为该动力系统的终止状态。</p>
+
+        <h2 id="dynamic-programming">动态规划</h2>
+        <p>好了，终于到了着手求解这些决策优化问题的时刻。最朴素的想法当然是穷举整个动作空间，试图找出最佳方案。但请注意，即便状态空间和时间范围都是有限的，穷举的开销也往往高到难以承受，因为候选方案的数量会随着时间步数呈指数级暴涨。任何实用的方法，都必须利用这类问题天然可按阶段拆解的特性。</p>
+        <p>我们的切入点是著名的<em>贝尔曼最优性原理</em>（Bellman principle of optimality），它正是动态规划的基石。援引 <span class="citation" data-cites="bellmanDPBook">Richard E. Bellman<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></span> 的原话，该原理表述如下：</p>
+        <blockquote>
+          <p>最优策略具有如下性质：无论初始状态与初始决策是什么，余下的决策对于由首次决策所导致的状态而言，都必须构成一个最优策略。</p>
+        </blockquote>
+        <p>好吧，这究竟是什么意思？最优性原理是在告诉我们：为了求得最优策略，应当把“不断采取动作并累加代价”这一迭代过程，转化为一个递归过程。也就是说，在初始状态 <span class="math inline">s</span> 采取动作 <span class="math inline">a</span> 后，我们会进入一个新状态 <span class="math inline">s' = T(s, a)</span>，而在那里，我们面对的恰恰是完全相同的寻找最优策略的问题，只不过起点变成了 <span class="math inline">s'</span>。让我们看看如何利用这个洞见。</p>
+        <p>回想我们之前将价值函数 <span class="math inline">v^\pi</span> 定义为从给定状态出发遵循策略 <span class="math inline">\pi</span> 的总代价。现在我们定义<em>最优价值函数</em>（optimal value function）<span class="math inline">v^\star</span> 为从某状态 <span class="math inline">s</span> 出发、采取最佳行动方案所能取得的最小总代价：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        v^\star(s) =
+          \min\limits_{a_t} &amp; \sum\limits_{t=0}^\infty \gamma^{t}c(s_t, a_t) \\
+          \textrm{s.t.}     &amp; s_0     = s, \\
+                            &amp; s_{t+1} = T(s_t, a_t), \\
+                            &amp; a_t \in \mathcal{A}(s_t).
+        \end{array}
+        </span></p>
+        <p>留意上面的优化问题：初始状态其实只用来决定第一个动作，之后的动作都不再直接依赖于它，而仅仅依赖于第一步动作所造成的结果。这意味着我们可以把问题一分为二：一部分是仅取决于初始状态的<em>即时代价</em>（immediate cost），另一部分则是取决于所有后续状态的<em>未来代价</em>（future cost）：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        v^\star(s) =
+          \min\limits_{a,a_t} &amp; {c(s, a)} + \left(
+            \begin{array}{rl}
+              \min\limits_{a_t} &amp; \sum\limits_{t=1}^\infty \gamma^{t}c(s_t, a_t) \\
+              \textrm{s.t.}     &amp; s_1 = s', \\
+                                &amp; s_{t+1} = T(s_t, a_t), \\
+                                &amp; a_t \in \mathcal{A}(s_t)
+            \end{array}
+          \right) \\
+          \textrm{s.t.} &amp; s' = T(s, a), \\
+                        &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>某种递归结构已经初露端倪！剩下的一步，是注意到未来代价中的求和从 <span class="math inline">t = 1</span> 开始，因此可以把公因子 <span class="math inline">\gamma</span> 提出来。令下标替换 <span class="math inline">l = t - 1</span>，我们得到：</p>
+        <p><span class="math display">
+        \sum\limits_{t=2}^\infty \gamma^{t-1}c(s_t, a_t)
+        = \gamma \sum\limits_{t=2}^\infty \gamma^{t-2}c(s_t, a_t)
+        = \gamma \sum\limits_{l=1}^\infty \gamma^{l-1}c(s_l, a_l),
+        </span></p>
+        <p>将其代回 <span class="math inline">v^\star</span> 的表达式中，即有：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        v^\star(s) =
+          \min\limits_{a} &amp; c(s, a) + \gamma\left(
+            \begin{array}{rl}
+              \min\limits_{a_l} &amp; \sum\limits_{l=0}^\infty \gamma^{l}c(s_l, a_l) \\
+              \textrm{s.t.}     &amp; s_0 = s', \\
+                                &amp; s_{l+1} = T(s_l, a_l), \\
+                                &amp; a_l \in \mathcal{A}(s_l)
+            \end{array}
+          \right) \\
+          \textrm{s.t.}  &amp; s' = T(s, a), \\
+                         &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>尽管这个式子看上去颇为庞大，但不难一眼认出：括号里的未来代价表达式<em>恰好</em>就是从 <span class="math inline">s' = T(s, a)</span> 启动该动力系统时的最优价值 <span class="math inline">v^\star(s')</span>。就这样，最优性原理在数学上化身为最优策略的价值函数所必须满足的一条递归方程：</p>
+        <p><span class="math display">
+        \boxed{
+          \begin{array}{rl}
+           v^\star(s) =
+            \min\limits_{a} &amp; c(s, a) + \gamma v^\star(s') \\
+            \textrm{s.t.}  &amp; s' = T(s, a), \\
+                           &amp; a \in \mathcal{A}(s).
+          \end{array}
+        }
+        </span></p>
+        <p>这就是著名的<em>贝尔曼方程</em>（Bellman equation），而整个动态规划，归根结底就是求解这条方程的各种方法。甚至可以说：我们可以把贝尔曼方程看作决策问题的递归规约，而动态规划则是针对具体问题去求解它的任意实现方式。</p>
+
+        <h3 id="fixed-point">存在性、唯一性与不动点</h3>
+        <p>现在，是时候向数学分析的更深处迈进了。每当数学家见到诸如贝尔曼方程这样的递归关系式，他们便会立刻追问一连串问题：关于 <span class="math inline">v^\star</span>，我们有什么保证？我能放心它一定是唯一的吗？它甚至真的存在吗？诚然，我们数学家提出这么多问题，有时显得未免过于焦虑，但这些追问事出有因。除了确保整个体系严丝合缝之外，在这里，证明解的存在性本身还会顺带教会我们如何把解构造出来！所以请留神了，因为在下一节里，我们将把这里的定理直接改造成求解贝尔曼方程的算法。</p>
+        <p>递归与不动点之间有着深厚的渊源，让我们可以根据目标挑最趁手的那一面来用。要用动态规划解决问题，我们的第一步，是把贝尔曼方程改写为某个算子 <span class="math inline">\mathcal{B}: (\mathcal{S}\to \mathbb{R}) \to (\mathcal{S}\to \mathbb{R})</span> 的不动点。这个算子叫做——你一定猜到了——<em>贝尔曼算子</em>（Bellman Operator）。它将价值函数映射到价值函数，定义如下：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        (\mathcal{B}v)(s) =
+          \min\limits_{a} &amp; c(s, a) + \gamma v(s') \\
+          \textrm{s.t.}  &amp; s' = T(s, a), \\
+                         &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>于是，最优价值函数 <span class="math inline">v^*</span> 正是它的不动点。这样一来，我们便把贝尔曼方程解的存在性与唯一性问题，化归为寻找算子 <span class="math inline">\mathcal{B}</span> 的不动点：</p>
+        <p><span class="math display">v^* = \mathcal{B}v^*.</span></p>
+        <p>如果你平时不太习惯打交道于不动点，上面从贝尔曼方程到算子的这一步转换或许显得有些陌生。不妨让我们通过一则小故事，来培养一点直观感受。</p>
+        <p>想象你是一个奇幻王国的国王或女王。你是一位大权独揽的君主，无论下达什么指令，臣民都会照办不误。近来国库日益空虚，大臣们劝谏你制定一套清晰的治国策略，好把王国的花销降到最低。由于你除了是一位雷厉风行的统治者之外，还是一位出色的数学家，更是本博客的忠实读者，读到此处你自然早已明白挽救王国免于破产的办法：求解贝尔曼方程。</p>
+        <p>可眼下你读到文章这里，还不知道具体怎么解它。于是你决定充分利用自己身处奇幻世界的便利，聘请一位巫师，让他凝视水晶球充当先知，告诉你王国未来的每一种境况将会耗费多少代价。历经天晓得多少场仪式与咒语之后，巫师毕恭毕敬地呈上一枚崭新闪亮的价值函数 <span class="math inline">\text{🔮}: \mathcal{S}\to \mathbb{R}</span>。</p>
+        <p>不过，盲从水晶球的预言向来不是明智之举。于是你决定只用它来预测未来，而眼下这一步究竟做什么决策，仍靠你自己的洞察力来定夺。换言之，你通过求解如下优化问题来治理王国：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+          (\mathcal{B}\text{🔮})(s) = \min\limits_{a} &amp; c(s, a) + \gamma \text{🔮}(s') \\
+          \textrm{s.t.}  &amp; s' = T(s, a), \\
+                         &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>瞧，从“预测”迈向“决策”的这一步，恰恰就是贝尔曼算子。函数 <span class="math inline">\mathcal{B}v</span> 所表示的，正是以 <span class="math inline">v</span> 作为未来代价估计时，采取当下最佳动作所得到的总代价。</p>
+
+        <h4 id="a-useful-theorem">一条极其有用的定理</h4>
+        <p>很好，我们已经把寻找最优决策的问题转化为求解贝尔曼方程，进而又将其转化为寻找贝尔曼算子的不动点：</p>
+        <p><span class="math display">\mathcal{B}v^\star = v^\star.</span></p>
+        <p>如果这看上去还是和起点一样棘手——甚至更加抽象——别慌！我们正好抵达了这样一个节点：只需祭出数学分析中一条威力强大的定理，所有麻烦便可迎刃而解。有请<em>巴拿赫不动点定理</em>（Banach Fixed Point Theorem）登场！</p>
+        <div class="Theorem" data-title="巴拿赫不动点定理">
+          <p>在完备度量空间 <span class="math inline">(M,\mathrm{d})</span> 中，任意连续映射 <span class="math inline">f : M \to M</span>，若能缩小任意两点间的距离，即满足</p>
+          <p><span class="math display">\mathrm{d}(f(v), f(w)) \le \gamma \mathrm{d}(v, w),\; \text{其中 } \gamma \in [0, 1),</span></p>
+          <p>则 <span class="math inline">f</span> 存在唯一的不动点 <span class="math inline">v^\star</span>。</p>
+          <p>此外，从任意初值 <span class="math inline">v_0</span> 出发反复迭代 <span class="math inline">f</span>，都能抵达 <span class="math inline">v^\star</span>：</p>
+          <p><span class="math display">\lim_{n \to \infty} f^n(v_0) = v^\star,\; \forall v_0 \in M.</span></p>
+          <p>这一过程以线性速率收敛，且每一步迭代的误差满足上界：</p>
+          <p><span class="math display">\mathrm{d}(v_n, v^*) \le \frac{\gamma^n}{1 - \gamma} \mathrm{d}(v_0, f(v_0)).</span></p>
+        </div>
+        <p>证明这条定理超出了本文的篇幅范围。<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>不过，我们可以这样直观地理解它：如果一个映射会把所有点之间的距离统统压缩，那么反复作用下去，整个空间的像终将被挤压成单独的一个点。</p>
+        <p>对我们而言，这条定理最宝贵的地方在于它给出了一份在度量空间里寻找不动点的构造性配方：只需把不动点方程改写成一条更新规则，</p>
+        <p><span class="math display">v \gets f(v),</span></p>
+        <p>并不断迭代，直到前后两次的距离小于某个预设容差为止。将上面的描述改写成一段计算程序，可谓顺理成章：</p>
+        <pre class="julia"><code>function fixed_point(f; v0, tol)
+  v = f(v0)
+  while distance(v, v0) &gt; tol
+    v0 = v
+    v  = f(v)  # 更新规则
+  end
+  return v
+end</code></pre>
+
+        <h4 id="a-metric-space-of-value-functions">价值函数构成的度量空间</h4>
+        <p>为了将巴拿赫不动点定理应用到贝尔曼算子上，我们必须找到一个合适的函数空间，使 <span class="math inline">\mathcal{B}</span> 在其上构成压缩映射。一个恰如其分的选择是定义在状态集上的有界连续函数空间 <span class="math inline">C^0_b(\mathcal{S}, \mathbb{R})</span>，并赋予其由一致范数（无穷范数）诱导的距离：</p>
+        <p><span class="math display">\mathrm{d}(v, w) = \|v - w\|_\infty = \sup_{s \in \mathcal{S}} |v(s) - w(s)|.</span></p>
+        <p>在这个（完备的）度量空间上，<span class="math inline">\mathcal{B}</span> 恰好是一个压缩因子为 <span class="math inline">\gamma</span>（没错，正是那个折扣因子）的压缩映射。不仅如此，对于有限状态空间而言，<em>任何函数都是连续且有界的</em>，这意味着上述结论囊括了本文所关心的全部算法。</p>
+        <p>由于不想过多偏离本文主线，也不愿陷入琐碎的数学细节，我们把必要的证明留到了文末的<a href="#appendix">附录</a>中。</p>
+        <div class="Theorem" data-title="解的存在性与唯一性">
+          <p>任意折扣因子满足 <span class="math inline">\gamma &lt; 1</span> 的决策过程，都存在唯一的最优价值函数 <span class="math inline">v^\star</span> 满足贝尔曼方程：</p>
+          <p><span class="math display">
+            \begin{array}{rl}
+             v^\star(s) =
+              \min\limits_{a} &amp; c(s, a) + \gamma v^\star(s') \\
+              \textrm{s.t.}  &amp; s' = T(s, a), \\
+                             &amp; a \in \mathcal{A}(s).
+            \end{array}
+          </span></p>
+          <p>此外，可以通过下式求得（未必唯一的）最优策略：</p>
+          <p><span class="math display">
+            \begin{array}{rl}
+             \pi^\star(s) =
+              \argmin\limits_{a} &amp; c(s, a) + \gamma v^\star(s') \\
+              \textrm{s.t.}  &amp; s' = T(s, a), \\
+                             &amp; a \in \mathcal{A}(s).
+            \end{array}
+          </span></p>
+        </div>
+        <div class="Proof">
+          <p>一切都直接由对贝尔曼算子应用巴拿赫不动点定理得出。</p>
+        </div>
+        <p>上面这个结论，我喜欢称之为“火箭筒定理”：因为它不仅一举保证了最优价值函数——进而最优策略——的存在性与唯一性，还直接教会了我们在有限状态空间中如何把它们算出来，正如我们马上会在下一节看到的那样。</p>
+
+        <h2 id="solving-the-bellman-equation">求解贝尔曼方程</h2>
+        <p>动态规划的核心便是求解贝尔曼方程；而正如所有著名方程一样，求解它的途径多种多样。具体选用哪一种，取决于手头的问题结构与硬件条件。</p>
+        <p>从现在起，我们假设状态空间 <span class="math inline">\mathcal{S}</span> 与动作空间 <span class="math inline">\mathcal{A}(s)</span> 都是<em>有限的</em>。这样我们就能专注于遍历整个状态空间的完备求解方法。当然，还有强化学习（Reinforcement Learning）或对偶动态规划（Dual Dynamic Programming）等其他方法，能够将这里的思想推广到无限空间之中。不过，那就是留待他夜再讲的故事了……</p>
+        <p>在直接切入具体算法之前，有几个实现层面的技术决策值得先聊一聊。</p>
+        <p>首先要留意的是：在编程语言里，表示函数最直观的方式固然是写一段计算过程（procedure），<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>但在我们这里这样做却会非常低效——因为反复修改计算过程以进行改进的开销太高。出于效率考虑，通常不会把策略和价值函数真的表示为程序里的函数，而是改用某种数据结构来存放。既然状态空间有限，能够精确表示这些函数的数据结构俯拾皆是：最常见的是数组或哈希表，事实上只要能存下各个分量，用什么都可以。下面给出两种在内存中存储它们的示例：</p>
+        <pre class="julia"><code># 用向量 / 数组存储
+# 注意：后续索引需要一个将状态映射到整数下标的方法 idx : States -&gt; Int
+function asarray(f :: Function)
+  return [f(s) for s in States]
+end
+
+# 用哈希表 / 字典存储
+function asdictionary(f :: Function)
+  return Dict(s =&gt; f(s) for s in States)
+end</code></pre>
+        <p>人们一提起动态规划就联想到的“记忆化”（memoization），其实全都藏在这个“小花招”里。然而值得牢记的是，这仅仅关乎函数在计算机里的表示方式，与算法设计本身完全正交。在一门支持一等函数（first-class functions）的编程语言中，完全可以仅凭函数复合来实现动态规划——只不过跑起来没那么快罢了。</p>
+        <p>在接下来的算法伪代码中，我们把这种存储表示抽象成两个不透明类型 <code>Values{States}</code> 和 <code>Policy{States, Actions}</code>，假定它们已经妥善处理好了所有样板细节。</p>
+        <p>另一件值得提前说明的事是：之后我们只会通过决策过程的<em>总代价</em>来与之交互，绝不会再单独触碰它的各个组成部分。<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>因此，我们先动手写一个辅助函数替我们完成这一转换：</p>
+        <pre class="julia"><code># 将一个决策过程转换为其对应的单步总代价函数
+function total_cost(p :: Process)
+  return (v, s, a) -&gt; p.cost(s, a) + p.γ * v[p.next(s, a)]
+end</code></pre>
+        <p>请注意我们在这里使用了方括号 <code>v[...]</code>，以此表明我们是在访问某个数据结构，而非调用一个函数。</p>
+
+        <h3 id="value-iteration">价值迭代</h3>
+        <p>于是，我们迎来了第一个算法：<em>价值迭代</em>（value iteration）。回想前面的讨论，对任意初始输入反复施加贝尔曼算子，都会收敛到最优价值函数。这个算法的核心思路再自然不过：把贝尔曼方程改写成一条寻找不动点的更新规则：</p>
+        <p><span class="math display">v \gets \mathcal{B}v.</span></p>
+        <p>因此，我们可以从任意初始价值函数 <span class="math inline">v_0</span> 出发，不断迭代上述更新规则。借由巴拿赫不动点定理的魔力，它将稳步收敛至最优解。这一过程持续重复，直到一致误差 <span class="math inline">\| v - \mathcal{B}v \|_\infty</span> 小于预先设定的容差。</p>
+        <p>算法的每一次迭代，都是在我们先前选定的数据结构上计算一次贝尔曼算子。让我们借助刚才的 <code>total_cost</code> 把它写出来：</p>
+        <pre class="julia"><code># 决策过程对应的贝尔曼算子
+# 使用存储表示 `Values` 来保存价值函数
+function bellman_operator(prob :: Process)
+  return function(v)
+    Bv = Values{States}()  # 初始化空的价值表
+    for s in States
+      Bv[s] = minimum(a -&gt; total_cost(prob)(v, s, a), Actions(s))
+    end
+
+    return Bv
+  end
+end</code></pre>
+        <p>最后，整个算法就是反复迭代 <code>bellman_operator</code> 生成的过程直至收敛到不动点；随后再根据求得的最优价值函数，计算每个状态对应的最优动作从而得到最优策略。之所以称为<em>价值迭代</em>，正是因为在整个更新过程中我们只操作价值函数，策略本身并不参与迭代。</p>
+        <pre class="julia"><code>function value_iteration( prob :: Process     # 决策过程的数据
+                        ; v0 = zeros(States)  # 热启动——若一无所知则全取零
+                        , tol)                # 停机容差
+  # 最优价值函数即为贝尔曼算子的不动点
+  v_opt  = fixed_point(bellman_operator(prob); v0, tol)
+
+  # 最优策略即在最优价值函数下使总代价最小的动作选择
+  π_opt  = Policy{States, Actions}()
+  for s in States
+    π[s] = argmin(a -&gt; total_cost(p)(v_opt, s, a), Actions(s))
+  end
+
+  return π_opt, v_opt
+end</code></pre>
+        <p>上述算法直接脱胎于不动点定理，因此天然保证以<a href="https://en.wikipedia.org/wiki/Rate_of_convergence">线性速率收敛</a>到最优解。每一轮迭代执行一次贝尔曼算子求值，需要 <span class="math inline">\mathrm{O}(|\mathcal{S}|\cdot|\mathcal{A}|)</span> 次操作。不过，在同一轮迭代中，各个状态上的最小化计算彼此完全独立，这使得 <span class="math inline">\mathcal{B}v</span> 的计算在状态维度上是易并行（embarrassingly parallel）的。</p>
+
+        <h3 id="in-place-value-iteration">原地价值迭代</h3>
+        <p>尽管前一种实现展现出良好的并行潜力，但在顺序执行的机器上跑起来却可能显得过于迟缓——因为它非要等遍历完所有状态后，才统一更新价值函数。另一种更契合串行机器的做法，是直接原地（in-place）更新价值函数，以便把改进后的估值立刻传播给其他状态。当然，代价是这种做法不再能把优化过程并行广播到多个处理器上同时计算。</p>
+        <p>从算法层面看，唯一需要改动的地方，就是把不动点迭代过程改写成原地计算的版本：</p>
+        <pre class="julia"><code>function fixed_point_inplace!(f, v; tol)
+  maxerr = Inf
+  while maxerr &gt; tol
+    maxerr = 0  # 从尽可能小的误差开始统计
+    for s in States
+      prev = v[s]
+      v[s] = f(v)[s]
+      # 逐分量估计 ||f(v) - v||_∞
+      maxerr = max(maxerr, abs(v[s] - prev))
+    end
+  end
+
+  return v
+end
+
+function value_iteration_inplace!(prob, v0 = zeros(States) ; tol)
+  v_opt  = fixed_point_inplace!(bellman_operator(prob), v0 ; tol)
+
+  π_opt  = Policy{States, Actions}()
+  for s in States
+    π[s] = argmin(a -&gt; total_cost(p)(v_opt, s, a), Actions(s))
+  end
+
+  return π_opt, v_opt
+end</code></pre>
+        <p>在下面这段动画中，我们可以看到原地价值迭代在“逃出迷宫”问题中的实战表现。在这个模型里，每个状态是网格中的一个方格，动作则是该方格允许移动的方向（即未被墙壁阻挡的相邻格子）。我们的目标是以最少的步数抵达右下角出口。算法从全零的价值函数和随机策略出发：左侧展示每一轮迭代后的价值函数，右侧展示相应的策略。</p>
+        <p><video src="assets/labyrinth-value-iteration.webm" controls=""><a href="assets/labyrinth-value-iteration.webm">观看视频</a></video></p>
+        <p>上面这两种实现本质上只是同一思想的不同变体：不断迭代贝尔曼算子，以期收敛到最优价值函数。我们还可以对它做许许多多微调，但都不会改变算法的本质：比如挑选更好的热启动初值、并行化、调整原地版本中遍历状态的顺序等等。至于哪种变体最好，往往取决于具体问题。</p>
+
+        <h3 id="policy-iteration">策略迭代</h3>
+        <p>价值迭代的一个短板在于，所有关于策略的计算都是隐式的——我们自始至终只在跟价值函数打交道。因此完全可能出现这样的情况：策略其实早就达到最优了，但因为价值函数尚未完全收敛，算法还在原地苦苦迭代。在本节中，我们将认识<em>策略迭代</em>（policy iteration）——一种用策略算价值函数、再用价值函数改进策略，如此交替直至收敛到最优解的算法。它的最大卖点，在于能在有限步内直接算出最优策略。</p>
+
+        <h4 id="policy-evaluation">策略评估</h4>
+        <p>假如有人递给你一个策略 <span class="math inline">\pi</span>，此外什么也没多说，你该如何算出与它对应的价值函数 <span class="math inline">v^\pi</span> 呢？一个办法是注意到它满足一条与贝尔曼方程极为相似的递归关系，只是去掉了取最小值的步骤：</p>
+        <p><span class="math display">
+          \begin{array}{rl}
+           v^\pi(s) =
+             &amp; c(s, a) + \gamma v^\pi(s') \\
+            &amp; \quad\text{其中}\; s' = T(s, \pi(s)).
+          \end{array}
+        </span></p>
+        <p>我们同样可以把这条方程转化为不动点问题，只需定义如下算子：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        (\mathcal{B}^\pi v)(s) =
+             &amp; c(s, a) + \gamma v(s') \\
+             &amp; \quad\text{其中}\; s' = T(s, \pi(s)).
+        \end{array}
+        </span></p>
+        <p>上面的定义可以直接写成一段计算过程：</p>
+        <pre class="julia"><code>function policy_bellman_operator(prob :: Process, pi :: Policy)
+  return function(v)
+    Bv = Values{States}()  # 初始化空的价值表
+    for s in States
+      Bv[s] = total_cost(prob)(v, s, pi[s])
+    end
+    return Bv
+  end
+end</code></pre>
+        <p>现在，不妨把 <span class="math inline">\mathcal{B}^\pi</span> 看作某个特殊决策过程的代价算子——在那个过程里，每个状态的可选动作集都坍缩成了唯一一个选项。因此，在和之前相同的假设下，我们立刻知道它拥有唯一的不动点。</p>
+        <p>更进一步，把它改写成更新迭代过程后，从任意初始价值函数出发都会收敛到 <span class="math inline">v^\pi</span>。就这样，我们得到了一个评估给定策略代价的算法，它被颇为直白地命名为<em>策略评估</em>（policy evaluation）：</p>
+        <pre class="julia"><code>function policy_evaluation(prob :: Process
+                          , π   :: Policy
+                          ; v0 = zeros(States)
+                          , tol)
+  return fixed_point(policy_bellman_operator(prob, pi); v0, tol)
+end</code></pre>
+        <p>留意它与价值迭代何其相似！唯一真正的区别只在于传给不动点求解器的算子不同：不再挑选最优动作，而是老老实实照着既定策略走。而且，前面关于价值迭代各种变体的讨论对策略评估同样适用，你可以施加一模一样的改进，并收获一模一样的效果。</p>
+
+        <h4 id="policy-improvement">策略改进</h4>
+        <p>一旦知道了某个策略的价值函数，下一个自然而然的问题便是：如何把它更新成更好的策略？也就是说，如何借助这份信息向最优解更进一步？</p>
+        <p>回想前面的讨论：把贝尔曼算子 <span class="math inline">\mathcal{B}</span> 作用在任何非最优的价值函数上，都会产生严格更优的结果。因此，它可以用来改进一个策略的价值函数：</p>
+        <p><span class="math display">(\mathcal{B}v^\pi)(s) = \min_{a \in \mathcal{A}(s)} c(s, a) + \gamma v^\pi(T(s, a)) \le c(s, \pi(s)) + \gamma v^\pi(T(s, \pi(s))) = v^\pi(s).</span></p>
+        <p>价值函数 <span class="math inline">\mathcal{B}v^\pi</span> 记录的是：当下这一步采取最优动作、而之后每一步都继续遵循 <span class="math inline">\pi</span> 所对应的总代价。取这个优化问题的解，我们就能从中提取出一个新策略：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        \pi'(s) =
+          \argmin\limits_{a} &amp; c(s, a) + \gamma v^\pi(s') \\
+          \textrm{s.t.}  &amp; s' = T(s, a), \\
+                         &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>只要原来的 <span class="math inline">\pi</span> 尚未达到最优，上式就必然生成一个严格更优的新策略。据此，我们可以定义一个名为 <code>policy_improvement</code>（<em>策略改进</em>）的过程，它把一个价值函数 <span class="math inline">v</span> 转化为一个优于 <span class="math inline">v</span> 所对应原策略的新策略 <span class="math inline">\pi</span>：</p>
+        <pre class="julia"><code>function policy_improvement(prob :: Process, v :: Values)
+  π = Policy{States, Actions}()
+  for s in States
+    π[s] = argmin(a -&gt; total_cost(v_π, s, a), Actions(s))
+  end
+  return π
+end</code></pre>
+
+        <h4 id="alternating-evaluation-and-improvement">交替进行评估与改进</h4>
+        <p>从任意一个随机策略 <span class="math inline">\pi_0</span> 出发，交替执行策略评估与策略改进，便会生成一串策略与价值函数交替演进的序列：</p>
+        <p><span class="math display">
+        \pi_0 \xrightarrow{\text{评估}} v^{\pi_0}
+        \xrightarrow{\text{改进}}
+        \pi_1 \xrightarrow{\text{评估}} v^{\pi_1}
+        \xrightarrow{\text{改进}}
+        \ldots
+        </span></p>
+        <p>在这个过程中，价值函数单调递减，策略不断严格改进，直至抵达最优解。</p>
+        <p>由此，我们迎来了又一员动态规划大将：<em>策略迭代</em>（policy iteration）。它的做法是不断重复：取当前策略 <span class="math inline">\pi</span>，通过策略评估算出它的价值函数 <span class="math inline">v^\pi</span>，再通过策略改进得到一个更优的策略。由于有限状态与动作空间中总共只有有限多个策略，而每一步又都在严格改进，所以这一算法保证在有限步内收敛到最优策略。</p>
+        <pre class="julia"><code>function policy_iteration(prob :: Process
+                         ; v0 = zeros(States)
+                         , π0 = rand(Policy{States, Actions})
+                         , tol)
+  v  = policy_evaluation(prob, π0 ; v0 = v0, tol = tol)
+  π  = policy_improvement(prob, v)
+
+  while π != π0
+    π0 = π
+    # 以上一轮的 v 作为热启动
+    v  = policy_evaluation(prob, π ; v0 = v, tol = tol)
+    π  = policy_improvement(prob, v)
+  end
+  return π, v
+end</code></pre>
+        <p>与价值迭代一样，策略迭代在如何遍历状态方面同样容许许多变体。上面这段实现贴近理论定义，在评估和改进两个步骤中都是易并行的。不过，与其把策略迭代看作一个死板的固定算法，不如把它视为一种算法范式，根据具体问题所提供的结构信息灵活改造其中的每一步。</p>
+
+        <h3 id="backward-induction-over-a-finite-horizon">有限时域上的逆向归纳</h3>
+        <p>截至目前，我们处理的都是无限期运行下去的一般决策过程。然而，不少问题具有更丰富的内在结构。下面让我们考察一种特殊情形：借助问题状态空间的结构特性，我们可以把上述算法大幅提速。本节将聚焦于<em>有限时域问题</em>（finite horizon problems），并证明在这类问题中，价值迭代只需区区一轮迭代就能收敛！</p>
+        <div class="Definition">
+          <p>若决策过程中的某个状态 <span class="math inline">\blacksquare</span> 满足：在其上可采取的一切动作代价皆为零，且不会转移到其他任何状态，则称 <span class="math inline">\blacksquare</span> 为<strong>终止状态</strong>（terminal state）：</p>
+          <p><span class="math display">\forall a \in \mathcal{A}(\blacksquare),\, c(\blacksquare, a) = 0\,\text{ 且 }\, T(\blacksquare, a) = \blacksquare.</span></p>
+        </div>
+        <p>每当过程抵达终止状态，动力学演化便实质上宣告结束。说白了，在到达 <span class="math inline">\blacksquare</span> 之前还有活要干；一旦抵达那里，我们就可以高枕无忧，从此什么也不必做，直到地老天荒——“终止状态”也因此得名。此外，既然它上面的所有动作都平淡无奇，画图时通常会省去它的出边箭头。</p>
+        <p>当任意策略都能保证系统在有限步后抵达某个终止状态时，我们称该过程具有<em>有限时域</em>（finite horizon）。此时，状态机底层的有向图是无环的（acyclic）——也就是说，任意轨迹经过每一个非终止状态至多一次。</p>
+        <figure class="tikz" data-tikzlibrary="graphs,arrows,arrows.meta">
+          <object data="assets/dd24e4b1f40dbafb4b8d0e6b3ef4569bc611c79e.svg" type="image/svg+xml">
+            浏览器不支持 SVG 显示。
+          </object>
+        </figure>
+
+        <h4 id="the-backwards-induction-algorithm">逆向归纳算法</h4>
+        <p>只要巧妙地安排遍历状态的顺序，就能显著改进动态规划算法。在之前见过的所有算法里，我们都没有对每轮迭代遍历状态空间的次序做过任何假定——我们甚至注意到它们大多可以并行执行——因此，顺序本身也没有带来任何额外保证。然而，在原地更新算法中，不同的遍历顺序会产生截然不同的信息流。</p>
+        <p>在有限时域问题里，我们可以利用无环结构找到一种最优次序，使得价值迭代只需一轮就能精确收敛！这正是图的<a href="https://en.wikipedia.org/wiki/Topological_sorting">拓扑排序</a>（topological ordering）：给各状态编上自然数序号，使得每个状态 <span class="math inline">s</span> 都排在所有能够转移到它的状态之前。这听上去或许有点麻烦，但已有标准算法能在与过程规模成线性关系的时间内求出它，即仅需 <span class="math inline">\mathrm{O}(|\mathcal{S}| + |\mathcal{A}|)</span> 步。下图展示了前一个例子的某一种拓扑排序：</p>
+        <figure class="tikz" data-tikzlibrary="graphs,arrows,arrows.meta">
+          <object data="assets/446baca9fe5e41b97db5d60ec90f32eb712fcfb3.svg" type="image/svg+xml">
+            浏览器不支持 SVG 显示。
+          </object>
+        </figure>
+        <p>请注意，拓扑排序并不唯一。还要留意的是，最小的编号落在了终止状态上，随后沿着箭头的反方向一路“逆向”分配回去。这正是我们下一个算法名称的由来：<em>逆向归纳法</em>（Backwards Induction）。</p>
+        <p>逆向归纳法本质上是借助拓扑排序来优化状态遍历顺序的价值迭代变体。它与原地价值迭代别无二致，却能在仅仅一轮遍历之内精确收敛。这改进真是太惊艳了！</p>
+        <p>我们可以用数学归纳法证明它确实只需一趟遍历便能收敛。归纳基是终止状态：它们的代价为零且自动机永远不会离开它们，因此必然有 <span class="math inline">v^\star(\blacksquare) = (\mathcal{B}v^\star)(\blacksquare) = 0</span>。</p>
+        <p>对于任意非终止状态 <span class="math inline">s</span>，依归纳假设，我们已算出的价值函数 <span class="math inline">v</span> 在所有编号更小的状态上都已经是最优的。由于从 <span class="math inline">s</span> 出发只能转移到编号更小的状态，当前的估值 <span class="math inline">v(T(s, a))</span> 便早已是最优值。于是，局部赋值 <span class="math inline">v(s) \gets (\mathcal{B}v)(s)</span> 不仅良定义，而且直接给出了状态 <span class="math inline">s</span> 上的最优值：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        v(s) \gets (\mathcal{B}v)(s) =
+          \min\limits_{a} &amp; c(s, a) + \gamma v(s') \\
+          \textrm{s.t.}  &amp; s' = T(s, a)\quad \color{red}{\Longleftarrow \text{ 已求解}} \\
+                         &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>上述推理证明了单趟遍历即可收敛。接下来，只需把这段证明整理成代码即可。它与价值迭代的做法如出一辙，只是先对状态做一次拓扑排序，随后仅仅遍历一趟：</p>
+        <pre class="julia"><code># 专为有向无环图（DAG）优化的价值迭代
+function backward_induction(p :: Process)
+  v  = Values{States}()
+  π  = Policy{States, Actions}()
+
+  # 从终止状态逆向遍历至初始状态
+  for s in topological_sort(States, Actions)
+    v[s], π[s] = minimize(a -&gt; total_cost(p)(v, s, a), Actions(s))
+  end
+
+  return π, v
+end</code></pre>
+        <p>我建议你把这段代码和通用价值迭代对照一番，看看我们究竟赚到了什么。有一点一目了然：逆向归纳在每个状态上做的操作与价值迭代完全相同，却只需扫描一遍状态空间。这让它的效率高出太多。我知道自己把这句话重复了好几遍，但它确实<em>重要到值得反复强调</em>。</p>
+        <p>另一个更微妙的细节在于：既然动力学中多出了可供利用的结构，算法也就不再需要对贝尔曼算子做出那么强的假设。比方说，我们的收敛性证明完全没有依赖巴拿赫不动点定理，这意味着我们对折扣因子 <span class="math inline">\gamma</span> 无需任何假设。特别地，逆向归纳法完全适用于无折扣过程！<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+
+        <h4 id="stagewise-states">分阶段状态</h4>
+        <p>有限时域过程中有一类情形如此常见，以至于值得单独辟出一节来讨论：状态与动作沿着时间按阶段顺序向前推进。此时，过程拥有固定的 <span class="math inline">N</span> 个时间步，整个状态空间也自然地按时间步 <span class="math inline">t</span> 划分为若干层级。</p>
+        <figure data-png="true">
+          <object data="assets/finite-horizon.svg" type="image/svg+xml">
+            浏览器不支持 SVG 显示。
+          </object>
+        </figure>
+        <p>这类过程的状态空间高度规整，特别是它必然无环。只需按时间从后往前依次访问各个状态簇，就天然构成了一个拓扑排序。下图演示了逆向归纳在这类过程上的运行方式：</p>
+        <figure>
+          <object data="assets/backward-induction.svg" type="image/svg+xml">
+            浏览器不支持 SVG 显示。
+          </object>
+        </figure>
+        <p>一旦问题具备这种分阶段结构，我们便可以将其直接写进算法，省去拓扑排序的麻烦：</p>
+        <pre class="julia"><code>function backward_induction_in_time(p :: Process)
+  v  = Values{States}()
+  π  = Policy{States, Actions}()
+
+  for t in N:-1:1        # &lt;-- 等价于一次拓扑排序
+    for s in States(t)   # &lt;-- 易并行
+      v[s], π[s] = minimize(a -&gt; total_cost(p)(v, s, a), Actions(s))
+    end
+  end
+
+  return π, v
+end</code></pre>
+        <p>上面的代码无非是先前算法的一个特化版本。由于它只相当于做了一趟无需预处理的价值迭代，其计算量恰好就是 <span class="math inline">|\mathcal{S}|\cdot|\mathcal{A}|</span>。与一般逆向归纳不同的是，这段代码在内层循环上同样是易并行的——因为同一阶段内部的状态之间不存在依赖关系。你可以充分利用这一点，换来进一步的加速。</p>
+
+        <h2 id="nondeterminism-one-cannot-know-it-all">非确定性：人终究无法洞悉一切</h2>
+        <p>好了，让我们稍微回顾一下。这趟旅程始于自动机与可控动力系统，我们看到最优动作集合可以由价值函数所满足的递归关系——贝尔曼方程——来刻画；接着，又探讨了借助寻找不动点来求解该方程的几种算法。不过，纵观前面的一切，有一个显而易见的前提始终存在：我们对系统拥有完备确切的信息。</p>
+        <p>然而在真实世界里，采取某个动作并不保证会把你送到一个确定无疑的状态。一般而言，系统接下来可能转移到的状态五花八门——甚至可能是全体状态中的任意一个。为了把这种不确定性纳入模型，我们把转移函数的类型修改为：</p>
+        <p><span class="math display">T : (s : \mathcal{S}) \times \mathcal{A}(s) \to M \mathcal{S}</span></p>
+        <p>其中 <span class="math inline">M</span> 将一个类型包装进某种不确定性语境之中。<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>这类算子的常见例子包括：</p>
+        <ul>
+          <li><span class="math inline">M</span> 取幂集 <span class="math inline">\mathcal{P}</span>。此时转移函数的输出枚举了所有可能到达的后续状态，由此定义出一个<a href="https://en.wikipedia.org/wiki/Nondeterministic_finite_automaton">非确定性自动机</a>（nondeterministic automaton）。</li>
+          <li><span class="math inline">M</span> 将集合映射为其上的概率分布。这样我们便得到了拥有多种可能未来的随机系统。与前一个例子不同的是，此时我们能够刻画每个后续状态各自出现的概率大小。</li>
+          <li><span class="math inline">M</span> 是恒等映射，即 <span class="math inline">M \mathcal{S} = \mathcal{S}</span>。这说明先前的确定性情形不过是非确定性框架下的特例。</li>
+          <li><span class="math inline">M</span> 表示他人的行动。在许多场合——例如博弈游戏——除了你之外还有其他参与者能够采取动作去改变状态。由于他们的选择同样影响结果，转移函数只能返回一个函数 <span class="math inline">\mathcal{A}_{\text{他}}(s) \to \mathcal{S}</span>（原文记作 <span class="math inline">\mathcal{A}(s) \to \mathcal{S}</span>）。</li>
+        </ul>
+        <p>为了处理非确定性转移，我们需要把价值函数在不确定未来的所有可能代价上汇总为一个单一的实数：</p>
+        <p><span class="math display">\rho : (\mathcal{S}\to \mathbb{R}) \times M \mathcal{S}\to \mathbb{R}.</span></p>
+        <p>聚合函数 <span class="math inline">\rho</span> 的具体形式取决于我们面对的是哪一种不确定性语境，稍后便会见到几个实例。借助它，我们可以定义一个广义的贝尔曼算子：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        (\mathcal{B}v)(s) =
+          \min\limits_{a} &amp; c(s, a) + \gamma \rho(v, s') \\
+          \textrm{s.t.}  &amp; s' = T(s, a), \\
+                         &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>和我们之前的公式颇为相像，不是吗？只要对 <span class="math inline">\rho</span> 加上一些温和的条件，<a href="#appendix">附录</a>中关于解的存在性与唯一性的全部推导在这一框架下依然成立。更妙的是，我们写过的所有算法——价值迭代、策略迭代、逆向归纳——都只用到了系统的总代价，而总代价仍然是一个确定性函数。因此，我们可以把这些算法<em>原封不动</em>地搬到非确定性场景中去使用。这有多酷啊！</p>
+
+        <h3 id="example-recurrence-equations-and-fibonacci">例子：递推方程与斐波那契数列</h3>
+        <p>一篇动态规划教程如果不算一算老朋友斐波那契数列，那还算什么动态规划教程呢？这个例子其实相当简单，动用我们前面打造的全套理论大炮来打这只小蚊子，着实有些杀鸡用牛刀。不过，既然它是计算机科学课堂上初识动态规划时最常碰到的入门例题，用我们刚刚建立起的形式化框架重新审视一番，依然颇具价值。</p>
+        <p>递推关系（recurrence relation）是任意一个函数 <span class="math inline">\N \to \mathbb{R}</span>，其第 <span class="math inline">n</span> 项通过之前的若干项递归定义：</p>
+        <p><span class="math display">
+        f(n) = \begin{cases}
+          c_n,                          &amp; n &lt; k \\
+          g(n, f(n-1), \ldots, f(n-k)), &amp; n \ge k.
+        \end{cases}
+        </span></p>
+        <p>其中 <span class="math inline">c_n</span> 是对应递归基的常数，其余项 <span class="math inline">f(n)</span> 则直接依赖于它前面的 <span class="math inline">k</span> 项。</p>
+        <p>具备这种结构的著名例子有阶乘函数与斐波那契函数：</p>
+        <p><span class="math display">\begin{align*}
+          \mathrm{fat}(n) &amp;= \begin{cases}
+            1,                         &amp; n = 0 \\
+            n \cdot \mathrm{fat}(n-1), &amp; n \ge 1.
+          \end{cases} \\[6pt]
+          \mathrm{fib}(n) &amp;= \begin{cases}
+            0,                     &amp; n = 0 \\
+            1,                     &amp; n = 1 \\
+            \mathrm{fib}(n-1) + \mathrm{fib}(n-2), &amp; n \ge 2.
+          \end{cases}
+        \end{align*}</span></p>
+        <p>一般而言，直接照着定义去递归计算 <span class="math inline">f(n)</span> 的耗时可能呈指数级增长；但动态规划能让你在关于 <span class="math inline">n</span> 的线性时间内把它算出来。</p>
+        <p>思路很简单：构造一个非确定性决策过程，使它的贝尔曼方程恰好就是这条递推关系。如此一来，在我们要计算的上限 <span class="math inline">N</span> 以内，最优价值函数在所有点上都恰好等于 <span class="math inline">f</span>。我们取状态集合为整数 <span class="math inline">0, \ldots, N</span>，且只设一个哑动作（dummy action）<span class="math inline">\blacklozenge</span>。至于转移函数，则沿着递推下标定义，以幂集作为非确定性的来源。注意，这构成了一个有限时域过程：</p>
+        <p><span class="math display">
+        T(s, \blacklozenge) = \begin{cases}
+          \emptyset,                    &amp; s &lt; k \\
+          \{s-1, s-2, \ldots, s-k\},    &amp; s \ge k.
+        \end{cases}
+        </span></p>
+        <p>即时代价方面，在前 <span class="math inline">k</span> 个阶段取递归基常数 <span class="math inline">c_s</span>，其余状态一律取零：</p>
+        <p><span class="math display">
+        c(s, \blacklozenge) = \begin{cases}
+          c_s,  &amp; s &lt; k \\
+          0,    &amp; s \ge k.
+        \end{cases}
+        </span></p>
+        <p>而要汇总这一组未来下标对应的价值，还有什么比直接采用递推关系 <span class="math inline">g</span> 本身更合适的选择呢？</p>
+        <p><span class="math display">\rho(v, s') = g(s, \{ v(n) \mid n \in s' \}).</span></p>
+        <p>照这样配置下来，该系统的贝尔曼方程看起来简直和原来的递推式一模一样：</p>
+        <p><span class="math display">
+        v(s) = \min_{a \in \{\blacklozenge\}} \begin{cases}
+          c_s,                          &amp; s &lt; k \\
+          g(s, v(s-1), \ldots, v(s-k)), &amp; s \ge k.
+        \end{cases}
+        </span></p>
+        <p>既然动作只有一个，取最小值的操作便是多余的，它的不动点自然就满足原来的递推关系。由于手头的问题属于有限时域过程，即便不加折扣因子 <span class="math inline">\gamma</span>，我们照样能用价值迭代或逆向归纳把它求解出来。</p>
+        <p>举个例子，让我们计算前 15 个斐波那契数。下面这段视频展示了价值迭代的执行步骤：</p>
+        <p><video src="assets/fibonacci-value-iteration.webm" controls=""><a href="assets/fibonacci-value-iteration.webm">观看视频</a></video></p>
+        <p>既然时域有限，我们完全可以改用逆向归纳法更上一层楼！我们刚刚构造的这个过程每个阶段只有一个状态，其中把 <span class="math inline">N</span> 看作初始状态、把 <span class="math inline">0</span> 看作终止状态（在这里也就是一路向回数）。因此，借助逆向归纳，我们只需恰好 <span class="math inline">n</span> 步就能算出斐波那契递推方程：</p>
+        <p><video src="assets/fibonacci-backward-induction.webm" controls=""><a href="assets/fibonacci-backward-induction.webm">观看视频</a></video></p>
+
+        <h3 id="stochastic-dynamic-programming">随机动态规划</h3>
+        <p>作为一门立足应用的学科，动态规划自诞生之日起便将随机性牢记于心。现实世界充满未知，还有什么比概率论本身更适合用来刻画对未来的无知呢？</p>
+        <p>要让一个自动机变得随机，只需让转移函数返回状态集合上的一个概率分布。在文献中，你会看到这类系统有一个鼎鼎大名的称呼：<em>马尔可夫决策过程</em>（Markov Decision Process，简称 MDP）。这个名字源于它的核心性质——新状态只取决于当前状态和当前动作，与过程之前的历史无关，正如马尔可夫链（Markov chain）一样；事实上，马尔可夫链正是只有一个动作的 MDP。对这类过程，常见的直观理解是“行动者（Actor）”与“环境（Environment）”之间的交互：在每一个时间步，环境处于某个状态 <span class="math inline">s</span>（为行动者所知），行动者可以从若干动作 <span class="math inline">a \in \mathcal{A}(s)</span> 中择一与环境交互，且每个动作都伴随一定代价。这一动作会以某种行动者无法完全掌控的方式（即随机 / 非确定地）影响环境，使其状态变为 <span class="math inline">s' = T(s, a)</span>。在转移实际发生之前，我们只能带着不确定性去估计 <span class="math inline">s'</span> 将会是什么。下图描绘了这一交互过程：<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+        <figure>
+          <object data="assets/mdp.svg" type="image/svg+xml">
+            浏览器不支持 SVG 显示。
+          </object>
+        </figure>
+        <p>引入随机性之后，我们便能对更多酷炫得多的场景建模了——比方说，会打电子游戏的机器人！状态可以是游戏的内部状态，或是玩家所能看到的局部观测画面；动作是游戏手柄上的各个按键；转移规律藏在游戏程序内部；代价则与某种胜负得分指标挂钩。你听说过 <span class="citation" data-cites="atariDRL2013">Volodymyr Mnih 等人<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></span> 的名作《用深度强化学习玩雅达利》（<em lang="en">Playing Atari with Deep Reinforcement Learning</em>）吗？在那篇论文里，他们用强化学习训练出一个会玩 Atari 2600 游戏的机器人，而整套建模正是以与本段极为相似的方式通过马尔可夫决策过程完成的。我非常推荐找来读一读。</p>
+        <p>既然我们无法预知未来，最常用的手段便是把所有可能结局的代价取平均。这便给出了一个聚合函数，用来从随机转移中提取出一个确定性的数值：<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a></p>
+        <p><span class="math display">\rho(v, S) = \mathbb{E}[v(S)].</span></p>
+        <p><em>随机动态规划</em>（stochastic dynamic programming）正是致力于在所有可能策略中，最小化马尔可夫决策过程期望总代价的领域：</p>
+        <p><span class="math display">
+          v^\star(s) = \min_\pi v^\pi(s) = \min_{a_t} \mathbb{E}\left[ \sum\limits_{t=0}^\infty \gamma^{t}c(s_t, a_t) \,\middle|\, s_0 = s,\, s_{t+1} = T(s_t, a_t) \right]
+        </span></p>
+        <p>正如你大概已经预料到的那样，上式同样等价于一条贝尔曼方程。由于数学期望具有线性性，其推导过程与我们之前在确定性情形下所做的几乎如出一辙：</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+        v^\star(s) =
+          \min\limits_{a} &amp; c(s, a) + \gamma \mathbb{E}\left[v^\star(s') \right] \\
+          \textrm{s.t.}  &amp; s' = T(s, a), \\
+                         &amp; a \in \mathcal{A}(s).
+        \end{array}
+        </span></p>
+        <p>对于有限状态空间，这条方程与确定性版本具有完全相同的压缩性质。因此，价值迭代与策略迭代这两件利器同样信手拈来，可直接用于求解 MDP。只是它们的计算复杂度有所上升：因为需要计算期望均值，每一步更新规则 <span class="math inline">v \gets \mathcal{B}v</span> 现在需要 <span class="math inline">\mathrm{O}(|\mathcal{S}|^2 \cdot |\mathcal{A}|)</span> 次运算。</p>
+
+        <h2 id="end-of-our-journey">旅程的终点</h2>
+        <p>好了，我们终于走到了这次动态规划漫游的终点。我由衷希望，你在阅读它时能收获和我写作它时一样多的乐趣，也希望动态规划从此在你的解题工具箱中占据它应得的尊荣席位！<a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a></p>
+        <p>当然，单靠一篇博客文章，实在太单薄了，远不足以囊括动态规划如此浩瀚的疆域。诸如用近似估计代替精确计算价值函数、无限状态空间、连续时间系统等等，还有数不清的精彩议题等待探索。此外，它与强化学习之间也有着千丝万缕的联系，而本文不过堪堪触及冰山一角。遗憾的是，这些都只能留作他夜再讲的故事了。</p>
+        <p>珍重道别，我们下回再见！</p>
+
+        <h2 id="acknowledgements">致谢</h2>
+        <p>这篇文章诞生于我与 <a href="https://pedromxavier.github.io">Pedro Xavier</a> 的一系列交谈之后。向聪明人讲解一件事的好处在于，你自己在讲述的过程中反而会学到很多——有时甚至学到足够多，多到能写出一整篇博客文章。</p>
+        <p>我同样要感谢 Ivani Ivanova 这位出色的勘误猎手。如果文中还残留着任何笔误，那纯粹是我偷懒的缘故……她已经做得无可挑剔了。</p>
+
+        <h2 id="appendix">附录（无限时域上的收敛性）</h2>
+        <p>在本附录中，我们证明贝尔曼算子</p>
+        <p><span class="math display">
+        \begin{array}{rl}
+           (\mathcal{B}v)(s) =
+            \min\limits_{a} &amp; c(s, a) + \gamma v(s') \\
+            \textrm{s.t.}  &amp; s' = T(s, a), \\
+                           &amp; a \in \mathcal{A}(s)
+        \end{array}
+        </span></p>
+        <p>是有界连续函数空间上的<em>单调压缩映射</em>。</p>
+        <p>我们从<em>单调性</em>开始证明。为此，在价值函数空间 <span class="math inline">\mathcal{S}\to \mathbb{R}</span> 上引入由全体状态上逐点比较给出的一致偏序：</p>
+        <p><span class="math display">v \le w \iff \forall s \in \mathcal{S},\, v(s) \le w(s).</span></p>
+        <div class="Theorem" data-title="单调性">
+          <p>贝尔曼算子保持价值函数之间的一致偏序关系：</p>
+          <p><span class="math display">v \le w \implies \mathcal{B}v \le \mathcal{B}w.</span></p>
+        </div>
+        <div class="Proof">
+          <p>由假设 <span class="math inline">v \le w</span>，对任意状态 <span class="math inline">s</span> 与任意动作 <span class="math inline">a</span>，皆有</p>
+          <p><span class="math display">c(s, a) + \gamma v(T(s,a)) \le c(s, a) + \gamma w(T(s,a)).</span></p>
+          <p>由于该不等式对所有 <span class="math inline">a</span> 成立，两边同时对 <span class="math inline">a</span> 取最小值后不等号依然保持：</p>
+          <p><span class="math display">
+          \begin{aligned}
+          \min_{a \in \mathcal{A}(s)} \bigl(c(s, a) + \gamma v(T(s,a))\bigr) &amp;\le \min_{a \in \mathcal{A}(s)} \bigl(c(s, a) + \gamma w(T(s, a))\bigr), \\
+          (\mathcal{B}v)(s) &amp;\le (\mathcal{B}w)(s).
+          \end{aligned}
+          </span></p>
+          <p>上式对一切状态 <span class="math inline">s</span> 均成立，证毕。</p>
+        </div>
+        <p><span class="math inline">\mathcal{B}</span> 的另一项重要性质是：输入函数 <span class="math inline">v</span> 的一致平移也会使输出函数随之发生一致平移。</p>
+        <div class="Theorem">
+          <p>对任意常数 <span class="math inline">k</span>，均有 <span class="math inline">\mathcal{B}(v + k) = \mathcal{B}v + \gamma k</span>。</p>
+        </div>
+        <div class="Proof">
+          <p><span class="math display">\begin{array}{rlll}
+              \mathcal{B}(v + k)(s) &amp;= &amp;\min\limits_{a} &amp; c(s, a) + \gamma (v(s') + k) \\
+              &amp;&amp;\textrm{s.t.}  &amp; s' = T(s, a), \\
+              &amp;&amp;               &amp; a \in \mathcal{A}(s) \\
+              &amp;=&amp;  \min\limits_{a} &amp; c(s, a) + \gamma v(s') + \gamma k \\
+              &amp;&amp;\textrm{s.t.}  &amp; s' = T(s, a), \\
+              &amp;&amp;               &amp; a \in \mathcal{A}(s).
+            \end{array}
+          </span></p>
+          <p>由于常数项 <span class="math inline">\gamma k</span> 不依赖于动作 <span class="math inline">a</span>，我们可以将其提到最优化之外：</p>
+          <p><span class="math display">\mathcal{B}(v + k)(s) = (\mathcal{B}v)(s) + \gamma k.</span></p>
+          <p>定理得证。</p>
+        </div>
+        <p>最后，我们来证明贝尔曼算子以折扣因子为系数压缩有界连续函数空间。</p>
+        <div class="Theorem" data-title="压缩性">
+          <p>贝尔曼算子是利普希茨常数为 <span class="math inline">\gamma</span> 的连续映射：</p>
+          <p><span class="math display">\|\mathcal{B}v - \mathcal{B}w\|_\infty \le \gamma \|v - w\|_\infty.</span></p>
+          <p>当 <span class="math inline">\gamma &lt; 1</span> 时，它是一个压缩映射。</p>
+        </div>
+        <div class="Proof">
+          <p>由一致范数的定义可知，对任意状态 <span class="math inline">s</span> 均有</p>
+          <p><span class="math display">
+          \begin{aligned}
+          v(s) - w(s) &amp;\le \|v - w\|_\infty, \\
+          v(s) &amp;\le w(s) + \|v - w\|_\infty.
+          \end{aligned}
+          </span></p>
+          <p>依据我们刚刚证明的单调性，在两边同时施加 <span class="math inline">\mathcal{B}</span>，不等号保持不变：</p>
+          <p><span class="math display">(\mathcal{B}v)(s) \le \mathcal{B}(w + \|v - w\|_\infty)(s).</span></p>
+          <p>由于右端包含一个一致平移常数，我们可以将其提出算子之外：</p>
+          <p><span class="math display">\begin{aligned}
+              (\mathcal{B}v)(s) &amp;\le (\mathcal{B}w)(s) + \gamma \|v - w\|_\infty, \\
+              (\mathcal{B}v)(s) - (\mathcal{B}w)(s) &amp;\le \gamma \|v - w\|_\infty.
+            \end{aligned}
+          </span></p>
+          <p>利用范数的对称性，在相反方向上（对 <span class="math inline">w - v</span>）重复同样的推导，即可得到关于绝对值的不等式。两边对所有状态取上确界，便得出我们想要的结论：</p>
+          <p><span class="math display">\begin{aligned}
+              |(\mathcal{B}v)(s) - (\mathcal{B}w)(s)| &amp;\le \gamma \|v - w\|_\infty, \\
+              \sup_{s\in\mathcal{S}} |(\mathcal{B}v)(s) - (\mathcal{B}w)(s)| &amp;\le \gamma \|v - w\|_\infty, \\
+              \|\mathcal{B}v - \mathcal{B}w\|_\infty &amp;\le \gamma \|v - w\|_\infty.
+          \end{aligned}
+          </span></p>
+        </div>
+        <p>综上，结合巴拿赫不动点定理与上述结果，我们得出结论：只要 <span class="math inline">\gamma &lt; 1</span>，算子 <span class="math inline">\mathcal{B}</span> 就拥有唯一的不动点。因而，任何带有折扣因子的决策过程皆可求解，且存在唯一的最优价值函数 <span class="math inline">v^\star</span>。</p>
+
+        <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+          <hr />
+          <ol>
+            <li id="fn1"><p>更准确地说，我们处理的是水火电联合调度问题（hydrothermal dispatch problems）：需要在多种能源（水电、火电、可再生能源）之间权衡决策，既要满足既定电力需求，又要应对未来的不确定性。例如，水电既便宜又清洁，但如果眼下把水库用干、下个月又恰好异常干旱，就会面临缺水风险。寻找最优发电调度方案，同样离不开动态规划。<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn2"><p>连理查德·贝尔曼本人都坦承，当初起这个名字很大程度上就是因为它<a href="https://en.wikipedia.org/wiki/Dynamic_programming#History">听起来足够酷</a>。<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn3"><p>《动态规划》（<em lang="en">Dynamic Programming</em>），Princeton Landmarks in Mathematics and Physics（Princeton, NJ: Princeton University Press, 1957），第 3 章，第 83 页。<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn4"><p>省略证明更多是怕偏离本文主题，倒不是因为证明本身有多难。如果你对数学分析感兴趣，我非常鼓励你亲自动手证一遍——核心思路是利用压缩性质，证明 <span class="math inline">f</span> 迭代点列之间的距离必然趋近于零。<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn5"><p>在大多数编程语言里，它们甚至干脆就叫作<em>函数</em>（functions）。<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn6"><p>你或许会好奇：这是不是意味着，对于代价满足其他形式贝尔曼方程的决策过程（例如非可加性代价），动态规划同样适用？答案是肯定的！一本极佳的入门著作是 <span class="citation" data-cites="bertsekasADP">Dimitri P. Bertsekas，《抽象动态规划》（<em lang="en">Abstract Dynamic Programming</em>，Belmont, Mass: Athena Scientific, 2013）</span>。不过事先提醒一句，那些情形下要应付的技术细节会多出不少。<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn7"><p>与价值迭代相比，它还不要求代价一定是实数——任意半环（Semiring）都行得通。不过我又跑题了……<a href="https://iagoleal.com/posts/algebraic-path">这超出了本文的探讨范围</a>。<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn8"><p>严谨的技术定义要求 <span class="math inline">M</span> 是一个<a href="https://en.wikipedia.org/wiki/Monad_(category_theory)">单子（Monad）</a>。不过此处不便展开这些细节，可参阅<a href="https://iagoleal.com/posts/automata-monads">这篇关于带语境自动机的文章</a>，其中在相似的背景下讨论了这一结构。<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn9"><p>大致改编自 <span class="citation" data-cites="rl2018">Richard S. Sutton 与 Andrew G. Barto，《强化学习导论》（<em lang="en">Reinforcement Learning: An Introduction</em>，第二版，Adaptive Computation and Machine Learning Series，Cambridge, Massachusetts: The MIT Press, 2018）</span>中的图示。<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn10"><p>《用深度强化学习玩雅达利》（“Playing Atari with Deep Reinforcement Learning”），2013 年 12 月，<a href="https://doi.org/10.48550/ARXIV.1312.5602">https://doi.org/10.48550/ARXIV.1312.5602</a>。<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn11"><p>尽管取期望平均是最常见的选择，但远非唯一选择。现实中许多场景要求规避风险，此时结合<a href="https://en.wikipedia.org/wiki/Coherent_risk_measure">一致性风险度量</a>（coherent risk measures）的动态规划同样行之有效。<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+            <li id="fn12"><p>事实上，不动点与递归这一整套思想都配得上这席荣耀——它们简直无处不在！<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+          </ol>
+        </section>
+
+        <nav class="article-nav" aria-label="文章导航">
+          <a href="../../">← 返回 dendenpages 首页</a>
+          <a href="../../posts/context-meta/">原创博客：《Context 与注意力》 →</a>
+        </nav>
+      </article>
+    </main>
+
+    <footer id="bottom-bar">
+      <span>原文版权 &copy; Iago Leal de Freitas, 2020-2026 · <a href="https://iagoleal.com/posts/dynamic-programming/" target="_blank" rel="noopener noreferrer">英文原文</a> · <a href="https://github.com/iagoleal/iagoleal.github.io" target="_blank" rel="noopener noreferrer">原作仓库</a></span><br />
+      <span>收录于 <a href="../../">dendenpages</a> · X <a href="https://x.com/zhujiwoo" target="_blank" rel="noopener noreferrer">@zhujiwoo</a> · <a href="../../rss/">RSS 订阅</a></span><br />
+      <span>字格：汇文正楷（开源免费商用） · 公式渲染：<a href="https://katex.org">KaTeX</a></span>
+    </footer>
+  </body>
+</html>

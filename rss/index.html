@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="description" content="订阅 dendenpages 的 RSS 2.0 源，实时追踪最新原创博客与精选译文。" />
+    <title>RSS 订阅 | dendenpages</title>
+
+    <link rel="canonical" href="https://shangguan2613.github.io/dendenpages/rss/" />
+    <link rel="alternate" type="application/rss+xml" href="https://shangguan2613.github.io/dendenpages/rss.xml" title="dendenpages RSS 订阅" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23266d45'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fdfdfd' font-family='serif' font-size='34'%3E%E7%AC%94%3C/text%3E%3C/svg%3E" />
+
+    <script>(function(){try{var t=localStorage.getItem("dendenpages-theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();</script>
+
+    <link rel="stylesheet" href="../css/krkis.css" />
+    <link rel="stylesheet" href="../css/home.css" />
+    <script defer="" src="../js/site.js"></script>
+    <style>
+      .rss-panel {
+        border-left: 4px solid var(--color-accent);
+        background: var(--bg-notice);
+        padding: 1rem 1.25rem;
+        margin: 1.4rem 0 2.4rem;
+        border-radius: 0 4px 4px 0;
+      }
+      .rss-panel p {
+        margin: 0 0 0.7rem 0;
+        font-size: 0.96rem;
+        color: var(--ink-secondary);
+      }
+      .rss-panel p:last-child {
+        margin-bottom: 0;
+      }
+      .rss-url-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1.1rem;
+        margin-top: 0.75rem;
+      }
+      .rss-url-code {
+        font-family: var(--font-code);
+        font-size: 0.85rem;
+        padding: 0.28rem 0.65rem;
+        background: var(--color-background);
+        border: 1px solid var(--hairline);
+        border-radius: 3px;
+        user-select: all;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="home-skylight" aria-hidden="true"></div>
+
+    <aside class="vertical-folio" aria-hidden="true">
+      <svg width="10" height="16" viewBox="0 0 20 32" fill="none">
+        <polygon points="10,14 2,2 18,2" fill="var(--color-accent)" opacity="0.72" />
+        <polygon points="10,18 2,30 18,30" fill="var(--color-faded)" opacity="0.48" />
+      </svg>
+      <span>dendenpages · 订阅</span>
+    </aside>
+
+    <header id="top-bar">
+      <nav aria-label="主导航">
+        <ul>
+          <li class="home-button">
+            <a href="../" class="brand-link">
+              <svg class="brand-seal-svg" data-decagonal-seal="1" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+              <span>dendenpages</span>
+            </a>
+          </li>
+          <li><a href="../#about">简介</a></li>
+          <li><a href="../#posts">博客</a></li>
+          <li><a href="../#translations">译文</a></li>
+          <li><button type="button" class="ink-trigger" data-theme-toggle="1">夜间</button></li>
+          <li>
+            <a href="../rss.xml" class="rss-link" title="查看原始 RSS XML" aria-label="查看原始 RSS XML" aria-current="page">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <title>RSS XML</title>
+                <path d="M4 11a9 9 0 0 1 9 9"></path>
+                <path d="M4 4a16 16 0 0 1 16 16"></path>
+                <circle cx="5" cy="19" r="1"></circle>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="home-main">
+      <section class="home-hero">
+        <p class="section-kicker" style="margin-bottom: 0.6rem;">
+          <span class="section-num">RSS</span>
+          <span>订阅 dendenpages</span>
+        </p>
+        <p class="bio-copy">
+          无需算法推荐，也不必频繁刷新网页。将本站的 RSS 2.0 订阅源添加到任意阅读器（如 NetNewsWire、Reeder、Follow、Feedly、Inoreader），每当发布新的原创思考或收藏译文时，都会安静地送达你的书桌。
+        </p>
+
+        <div class="rss-panel">
+          <p><strong>订阅地址（RSS 2.0）</strong></p>
+          <div class="rss-url-row">
+            <code class="rss-url-code">https://shangguan2613.github.io/dendenpages/rss.xml</code>
+            <button
+              type="button"
+              class="social-copy-btn"
+              data-copy-text="https://shangguan2613.github.io/dendenpages/rss.xml"
+              data-copy-msg="已复制 RSS 订阅地址">
+              一键复制地址
+            </button>
+            <a href="../rss.xml">查看原始 XML ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="fishtail-divider" aria-hidden="true">
+        <span class="fishtail-rule"></span>
+        <svg class="fishtail-mark" width="22" height="14" viewBox="0 0 24 16" fill="none">
+          <polygon points="12,7 4,1 20,1" fill="var(--color-accent)" opacity="0.72" />
+          <polygon points="12,9 4,15 20,15" fill="var(--color-faded)" opacity="0.45" />
+        </svg>
+        <span class="fishtail-rule"></span>
+      </div>
+
+      <section class="home-section">
+        <h2 class="section-kicker">
+          <span class="section-num">收录</span>
+          <span>订阅源最新条目</span>
+          <span class="section-sub">原创与译文同步更新</span>
+        </h2>
+
+        <ol class="entry-list">
+          <li>
+            <a class="entry-link" href="../translations/dynamic-programming/">
+              <div class="entry-row">
+                <span class="entry-title">动态规划的故事</span>
+                <time class="entry-date" datetime="2026-12-28">2026.12.28</time>
+              </div>
+              <p class="entry-desc">译自 Iago Leal de Freitas 原作 <em lang="en">A Tale of Dynamic Programming</em>：从状态机与贝尔曼最优性原理出发，经巴拿赫不动点定理、价值迭代、策略迭代与逆向归纳，直至非确定性与随机动态规划。</p>
+              <div class="entry-meta">
+                <span class="entry-tag">收藏译文</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="entry-link" href="../posts/context-meta/">
+              <div class="entry-row">
+                <span class="entry-title">Context 与注意力：一种理解世界的元方法</span>
+                <time class="entry-date" datetime="2026-05-17">2026.05.17</time>
+              </div>
+              <p class="entry-desc">一部关于「有限智能」的通论——从定义与三大公理出发，串联叙事设计、组织管理、人类认知与技术史，最终收敛为十条设计法则。</p>
+              <div class="entry-meta">
+                <span class="entry-tag">原创博客</span>
+              </div>
+            </a>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer id="bottom-bar">
+      <span>&copy; dendenpages · X <a href="https://x.com/zhujiwoo" target="_blank" rel="noopener noreferrer">@zhujiwoo</a> · <a href="../">返回首页</a> · <a href="../rss.xml">rss.xml</a></span>
+    </footer>
+  </body>
+</html>

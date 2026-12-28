@@ -1,0 +1,138 @@
+/*
+  Environments for Theorems, Axioms, Definitions, Corollaries, Laws, Proofs.
+  Adapted from Iago Leal de Freitas's theorems.css with Chinese headings
+  for 汇文正楷 typography.
+*/
+
+.Theorem, .Axiom, .Lemma, .Definition, .Corollary, .Law, .Aside {
+  display:     block;
+  margin:      1.4rem 0;
+  padding:     0.25rem 0 0.25rem 1.15em;
+  border-left: 5px solid;
+}
+
+.Theorem::before,
+.Axiom::before,
+.Lemma::before,
+.Definition::before,
+.Corollary::before,
+.Law::before {
+  display:        block;
+  font-weight:    700;
+  font-style:     normal;
+  white-space:    nowrap;
+  margin-bottom:  0.35rem;
+  letter-spacing: 0.03em;
+  color:          var(--ink-strong);
+}
+
+.Theorem {
+  border-left-color: #00c395;
+}
+
+.Theorem::before {
+  content: "定理";
+}
+
+.Theorem[data-title]::before {
+  content: "定理（" attr(data-title) "）";
+}
+
+.Axiom {
+  border-left-color: var(--color-accent);
+}
+
+.Axiom::before {
+  content: "公理";
+}
+
+.Axiom[data-title]::before {
+  content: "公理 · " attr(data-title);
+}
+
+.Lemma {
+  border-left-color: #d78c00;
+}
+
+.Lemma::before {
+  content: "引理";
+}
+
+.Lemma[data-title]::before {
+  content: "引理（" attr(data-title) "）";
+}
+
+.Definition {
+  border-left-color: #26cd00;
+}
+
+.Definition::before {
+  content: "定义";
+}
+
+.Definition[data-title]::before {
+  content: "定义 · " attr(data-title);
+}
+
+.Corollary {
+  border-left-color: var(--color-lightning);
+  background-color:  var(--bg-notice);
+  padding:           0.75rem 1.05rem;
+  border-radius:     0 4px 4px 0;
+}
+
+.Corollary::before {
+  content: "推论";
+  color:   var(--color-accent);
+}
+
+.Corollary[data-title]::before {
+  content: attr(data-title);
+  color:   var(--color-accent);
+}
+
+.Law {
+  border-left-width: 3px;
+  border-left-color: var(--color-accent);
+  padding:           0.15rem 0 0.15rem 1.15em;
+  margin:            1.25rem 0;
+}
+
+.Law::before {
+  content:     attr(data-code) " · " attr(data-title);
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.Proof {
+  display:    block;
+  margin:     1.1rem 0 1.4rem 0;
+  font-style: normal;
+  overflow:   hidden;
+}
+
+.Proof > p:first-child::before {
+  content:     "证明：";
+  font-style:  normal;
+  font-weight: 700;
+  color:       var(--ink-strong);
+}
+
+/* A proof only truly ends with a QED square */
+.Proof > p:last-child::after {
+  content:     "\25FB";
+  float:       right;
+  font-family: 'KaTeX_AMS', 'Huiwen-ZhengKai', serif;
+}
+
+.Aside {
+  border-left-color: var(--color-lightning);
+}
+
+:is(.Theorem, .Axiom, .Lemma, .Definition, .Corollary, .Law, .Aside) :is(h1, h2, h3, h4, h5, h6, p):first-child {
+  margin-top: 0;
+}
+
+:is(.Theorem, .Axiom, .Lemma, .Definition, .Corollary, .Law, .Aside) p:last-child {
+  margin-bottom: 0;
+}

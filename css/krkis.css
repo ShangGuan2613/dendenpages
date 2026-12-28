@@ -1,0 +1,769 @@
+@import "settings.css";
+@import "post.css";
+
+/*
+ * Main typography & layout styles for dendenpages.
+ * Anchored on Iago Leal de Freitas's krkis.css (derived from sakura-earthly.css),
+ * unified with 汇文正楷 letterpress book etiquette, KaTeX integration, and Mei_me_dan motion physics.
+ */
+
+/* ~*~ CSS Reset ~*~ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin:  0;
+  padding: 0;
+}
+
+input, button, textarea, select {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+    scroll-behavior:  smooth;
+  }
+}
+
+/* ~*~ General Styles ~*~ */
+
+html {
+  position:   relative;
+  min-height: 100%;
+  font-size:  16px;
+  font-family: var(--font-base);
+  background-color: var(--color-background);
+  color:            var(--color-typography);
+  transition: background-color var(--duration-calm) var(--ease-fluid),
+              color var(--duration-base) var(--ease-fluid);
+}
+
+body {
+  background-color:        var(--color-background);
+  color:                   var(--color-typography);
+  margin:                  0;
+  margin-bottom:           9.5rem;
+  font-size:               var(--font-size-base);
+  line-height:             1.88;
+  letter-spacing:          0.015em;
+  overflow-wrap:           break-word;
+  word-wrap:               break-word;
+  text-rendering:          optimizeLegibility;
+  font-kerning:            normal;
+  -webkit-font-smoothing:  antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--duration-calm) var(--ease-fluid),
+              color var(--duration-base) var(--ease-fluid);
+}
+
+::selection {
+  color:            var(--ink-strong);
+  background-color: var(--color-crystal);
+}
+
+/* ~*~ Reading Progress Hairline ~*~ */
+
+#reading-progress {
+  position:         fixed;
+  top:              0;
+  left:             0;
+  width:            0%;
+  height:           2px;
+  background-color: var(--color-accent);
+  opacity:          0.85;
+  z-index:          70;
+  pointer-events:   none;
+  transition:       width 80ms linear;
+}
+
+/* ~*~ Typography ~*~ */
+
+p {
+  margin-top:           0.35rem;
+  margin-bottom:        0.95rem;
+  text-wrap:            pretty;
+  text-align:           justify;
+  text-justify:         inter-ideograph;
+  line-break:           strict;
+  font-variant-numeric: lining-nums;
+}
+
+@media (max-width: 440px) {
+  p {
+    text-align: left;
+  }
+}
+
+h1, h2, h3, h4, h5, h6 {
+  position:       relative;
+  line-height:    1.32;
+  font-family:    var(--font-heading);
+  font-weight:    600;
+  text-wrap:      balance;
+  margin-top:     2.2em;
+  margin-bottom:  0.9em;
+  letter-spacing: 0.03em;
+  color:          var(--ink-strong);
+}
+
+h1 {
+  text-align: center;
+  font-size:  2.0rem;
+}
+
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.32rem; }
+h4 { font-size: 1.16rem; }
+h5 { font-size: 1.10rem; }
+h6 { font-size: 1rem; }
+
+/* Subtle § section anchor link on hover */
+.heading-anchor {
+  position:        absolute;
+  left:            -1.35em;
+  top:             0.05em;
+  font-size:       0.85em;
+  font-weight:     400;
+  color:           var(--color-faded) !important;
+  text-decoration: none !important;
+  opacity:         0;
+  padding-right:   0.35em;
+  transition:      opacity var(--duration-fast) var(--ease-tactile),
+                   color var(--duration-fast) var(--ease-tactile);
+}
+
+h2:hover .heading-anchor,
+h3:hover .heading-anchor,
+h4:hover .heading-anchor,
+.heading-anchor:focus-visible {
+  opacity: 0.78;
+}
+
+.heading-anchor:hover {
+  color:   var(--color-accent) !important;
+  opacity: 1;
+}
+
+@media (max-width: 760px) {
+  .heading-anchor {
+    position:     static;
+    margin-left:  0.4em;
+    padding:      0;
+    opacity:      0.35;
+  }
+}
+
+/* Avoid synthetic slant on Kai script; use whisper-soft highlight matching site palette */
+em {
+  font-style:    normal;
+  background:    linear-gradient(transparent 74%, var(--color-super) 74%);
+  padding:       0 0.1em;
+  border-radius: 2px;
+}
+
+em[lang="en"] {
+  font-style: normal;
+  background: none;
+  padding:    0;
+}
+
+strong {
+  font-weight: 700;
+  color:       var(--ink-strong);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+small, sub, sup {
+  font-size: 75%;
+}
+
+sup {
+  line-height: 0;
+}
+
+/* Links */
+
+a, a:visited {
+  position:        relative;
+  text-decoration: none;
+  color:           var(--color-accent);
+  transition:      color var(--duration-fast) var(--ease-tactile);
+}
+
+article a, article a:visited {
+  text-decoration:           underline;
+  text-decoration-color:     var(--link-underline);
+  text-underline-offset:     0.24em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  color:                 var(--color-attention);
+  text-decoration-color: var(--color-attention);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline:        1.5px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius:  2px;
+}
+
+/* Illustrations & Videos */
+
+figure {
+  margin: 1.75rem auto;
+}
+
+img, picture, video, canvas, svg, object {
+  display:   block;
+  max-width: 100%;
+}
+
+img, video, object, svg {
+  height: auto;
+  margin: 0 auto;
+}
+
+video {
+  margin:        1.5rem auto;
+  border-radius: 4px;
+}
+
+/* Gentle dark-mode adaptation for black-on-transparent mathematical SVG diagrams */
+[data-theme="dark"] article figure object[type="image/svg+xml"] {
+  filter: invert(0.88) hue-rotate(180deg);
+}
+
+/* Verbatim Code & Copy Trigger */
+
+.code-block-wrap {
+  position: relative;
+  margin:   1.35rem 0;
+}
+
+.code-block-wrap > pre {
+  margin: 0;
+}
+
+pre {
+  display:          block;
+  background-color: var(--bg-surface);
+  border-left:      3px solid var(--color-crystal);
+  padding:          0.95rem 1.15rem;
+  margin:           1.35rem 0;
+  font-family:      var(--font-code);
+  font-size:        0.86rem;
+  line-height:      1.62;
+  letter-spacing:   normal;
+  overflow-x:       auto;
+  border-radius:    0 4px 4px 0;
+}
+
+code {
+  font-family:      var(--font-code);
+  font-size:        0.86em;
+  padding:          0.06em 0.34em;
+  letter-spacing:   normal;
+  background-color: var(--code-inline-bg);
+  border-radius:    3px;
+  white-space:      pre-wrap;
+  hyphens:          manual;
+}
+
+pre > code {
+  font-size:        inherit;
+  padding:          0;
+  background-color: transparent;
+  border-radius:    0;
+  white-space:      pre;
+  overflow:         visible;
+  overflow-wrap:    normal;
+}
+
+.code-copy-btn {
+  position:        absolute;
+  top:             0.45rem;
+  right:           0.55rem;
+  appearance:      none;
+  border:          none;
+  background:      color-mix(in srgb, var(--bg-surface) 88%, transparent);
+  color:           var(--color-faded);
+  font-family:     var(--font-base);
+  font-size:       0.78rem;
+  letter-spacing:  0.04em;
+  padding:         0.15rem 0.45rem;
+  cursor:          pointer;
+  opacity:         0;
+  border-radius:   2px;
+  transition:      opacity var(--duration-fast) var(--ease-tactile),
+                   color var(--duration-fast) var(--ease-tactile);
+}
+
+.code-block-wrap:hover .code-copy-btn,
+.code-copy-btn:focus-visible,
+.code-copy-btn.copied {
+  opacity: 1;
+}
+
+.code-copy-btn:hover,
+.code-copy-btn.copied {
+  color: var(--color-accent);
+}
+
+/* Decorations & Golden Fishtail Divider (Mei_me_dan Signature) */
+
+hr {
+  width:            100%;
+  background-color: var(--hairline);
+  border:           none;
+  height:           1px;
+  margin:           1.8em 0;
+}
+
+.fishtail-divider {
+  display:     flex;
+  align-items: center;
+  gap:         16px;
+  margin:      2.6rem 0;
+  user-select: none;
+}
+
+.fishtail-rule {
+  flex:       1;
+  height:     1px;
+  background: linear-gradient(to right, transparent, var(--hairline), transparent);
+}
+
+.fishtail-mark {
+  flex:       0 0 auto;
+  display:    block;
+  margin:     0;
+}
+
+ul {
+  padding-left:    1.5rem;
+  margin-top:      0.4rem;
+  margin-bottom:   1.4rem;
+  list-style-type: square;
+}
+
+ol {
+  padding-left:  1.7rem;
+  margin-top:    0.6rem;
+  margin-bottom: 1.4rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+}
+
+li > ol, li > ul {
+  margin-top:    0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Quotes */
+
+blockquote {
+  margin:         1.3rem 0 1.8rem;
+  padding:        0.75rem 0.9rem 0.75rem 1.1rem;
+  border-left:    5px solid var(--color-accent);
+}
+
+blockquote p {
+  margin-bottom: 0.4rem;
+  color:         var(--ink-secondary);
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+blockquote cite,
+.quote-attrib {
+  display:     block;
+  margin-top:  0.45rem;
+  font-size:   0.92rem;
+  font-style:  normal;
+  color:       var(--color-faded);
+  text-align:  right;
+}
+
+/* Tables (Borderless-inspired horizontal hairline clarity) */
+
+.table-wrap {
+  width:      100%;
+  overflow-x: auto;
+  margin:     1.5rem 0;
+}
+
+table {
+  width:                100%;
+  margin:               1.4rem auto;
+  border-collapse:      collapse;
+  font-size:            0.94rem;
+  line-height:          1.7;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.table-wrap > table {
+  margin: 0;
+}
+
+th {
+  text-align:    left;
+  font-weight:   700;
+  color:         var(--ink-strong);
+  border-top:    1.5px solid var(--color-typography);
+  border-bottom: 1px solid var(--hairline);
+  background:    var(--bg-surface);
+}
+
+td, th {
+  padding:       0.75rem 0.85rem;
+  vertical-align: top;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--hairline-soft);
+  transition:    background var(--duration-base) var(--ease-fluid);
+}
+
+tbody tr:last-child {
+  border-bottom: 1.5px solid var(--hairline);
+}
+
+tbody tr:hover {
+  background: var(--color-super);
+}
+
+/* ~*~ Top Bar Navigation ~*~ */
+
+#top-bar {
+  width:  calc(var(--article-width));
+  margin: 0 auto 2.8rem;
+  padding-top: 18px;
+}
+
+#top-bar ul {
+  font-size:       1.02rem;
+  margin:          0;
+  padding:         0 0 8px 0;
+  list-style-type: none;
+  display:         flex;
+  flex-wrap:       wrap;
+  align-items:     center;
+  column-gap:      1.25rem;
+  row-gap:         0.4rem;
+  justify-content: space-between;
+  border-bottom:   1px solid var(--hairline);
+}
+
+#top-bar li {
+  display:       inline-flex;
+  align-items:   center;
+  margin-bottom: 0;
+}
+
+#top-bar .home-button {
+  margin-right: auto;
+}
+
+#top-bar .brand-link {
+  display:     inline-flex;
+  align-items: center;
+  gap:         0.5rem;
+  color:       var(--ink-strong);
+  letter-spacing: 0.04em;
+}
+
+#top-bar .brand-link:hover {
+  color: var(--color-accent);
+}
+
+#top-bar .brand-seal-svg {
+  width:      20px;
+  height:     20px;
+  margin:     0;
+  display:    block;
+  transition: transform var(--duration-calm) var(--ease-fluid);
+}
+
+#top-bar .brand-link:hover .brand-seal-svg {
+  transform: rotate(36deg);
+}
+
+#top-bar a {
+  text-decoration: none;
+  color:           var(--color-faded);
+  transition:      color var(--duration-fast) var(--ease-tactile);
+}
+
+#top-bar a:hover,
+#top-bar a:active,
+#top-bar a[aria-current="page"] {
+  color: var(--ink-strong);
+}
+
+/* Pure ink-on-paper trigger (Mei_me_dan zero-box button) */
+.ink-trigger {
+  appearance:      none;
+  border:          none;
+  background:      transparent;
+  color:           var(--color-faded);
+  font-family:     var(--font-base);
+  font-size:       0.96rem;
+  letter-spacing:  0.04em;
+  padding:         0;
+  cursor:          pointer;
+  display:         inline-flex;
+  align-items:     center;
+  gap:             0.3rem;
+  transition:      color var(--duration-fast) var(--ease-tactile);
+}
+
+.ink-trigger:hover {
+  color: var(--ink-strong);
+}
+
+.rss-link {
+  display:     inline-flex;
+  align-items: center;
+}
+
+.rss-link svg {
+  width:  19px;
+  height: 19px;
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  #top-bar ul {
+    font-size:  0.94rem;
+    column-gap: 0.85rem;
+  }
+}
+
+/* ~*~ Vertical Book Folio (Wide Desktop Outer Margin Safe Zone) ~*~ */
+
+.vertical-folio {
+  display: none;
+}
+
+@media (min-width: 1180px) {
+  .vertical-folio {
+    position:       fixed;
+    right:          24px;
+    top:            50%;
+    transform:      translateY(-50%);
+    writing-mode:   vertical-rl;
+    font-family:    var(--font-base);
+    font-size:      0.76rem;
+    letter-spacing: 0.34em;
+    color:          var(--color-faded);
+    opacity:        0.52;
+    pointer-events: none;
+    z-index:        10;
+    display:        flex;
+    align-items:    center;
+    gap:            12px;
+  }
+
+  .vertical-folio svg {
+    margin: 0;
+  }
+}
+
+/* ~*~ Back to Top Quiet Ink Control ~*~ */
+
+#back-to-top {
+  position:        fixed;
+  right:           clamp(16px, 3vw, 32px);
+  bottom:          24px;
+  appearance:      none;
+  border:          none;
+  background:      color-mix(in srgb, var(--color-background) 88%, transparent);
+  backdrop-filter: blur(6px);
+  color:           var(--color-faded);
+  font-family:     var(--font-base);
+  font-size:       0.84rem;
+  letter-spacing:  0.08em;
+  padding:         0.35rem 0.65rem;
+  border-bottom:   1px solid var(--hairline);
+  cursor:          pointer;
+  opacity:         0;
+  transform:       translateY(8px);
+  pointer-events:  none;
+  z-index:         40;
+  transition:      opacity var(--duration-base) var(--ease-fluid),
+                   transform var(--duration-base) var(--ease-fluid),
+                   color var(--duration-fast) var(--ease-tactile);
+}
+
+#back-to-top.visible {
+  opacity:        1;
+  transform:      translateY(0);
+  pointer-events: auto;
+}
+
+#back-to-top:hover {
+  color:        var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* ~*~ Toast Notice (for Copy RSS / Copy Anchor) ~*~ */
+
+#site-toast {
+  position:        fixed;
+  left:            50%;
+  bottom:          28px;
+  transform:       translate(-50%, 10px);
+  background:      var(--color-typography);
+  color:           var(--color-background);
+  font-family:     var(--font-base);
+  font-size:       0.86rem;
+  letter-spacing:  0.04em;
+  padding:         0.42rem 1rem;
+  border-radius:   2px;
+  opacity:         0;
+  pointer-events:  none;
+  z-index:         80;
+  transition:      opacity var(--duration-fast) var(--ease-fluid),
+                   transform var(--duration-base) var(--ease-fluid);
+}
+
+#site-toast.show {
+  opacity:   0.94;
+  transform: translate(-50%, 0);
+}
+
+/* ~*~ Footnotes ~*~ */
+
+.footnotes {
+  margin-top:  3.2rem;
+  font-size:   0.92rem;
+  line-height: 1.78;
+  color:       var(--ink-secondary);
+}
+
+.footnotes ol {
+  padding-left: 1.5rem;
+}
+
+.footnotes li {
+  margin-bottom: 0.6rem;
+}
+
+.footnote-ref {
+  text-decoration: none !important;
+  padding:         0 0.12em;
+}
+
+.footnote-back {
+  text-decoration: none !important;
+  margin-left:     0.35em;
+  font-family:     system-ui, -apple-system, sans-serif;
+}
+
+/* ~*~ Footer ~*~ */
+
+#bottom-bar {
+  font-size:      0.82rem;
+  line-height:    1.78;
+  color:          var(--color-faded);
+  text-align:     center;
+  position:       absolute;
+  left:           0;
+  right:          0;
+  bottom:         0;
+  margin-left:    auto;
+  margin-right:   auto;
+  max-width:      580px;
+  padding:        16px 16px 22px;
+  border-top:     1px solid var(--hairline);
+}
+
+#bottom-bar a {
+  color: var(--color-accent);
+}
+
+/* ~*~ KaTeX Math Integration & Aesthetics ~*~ */
+
+.katex {
+  font-size:      1.04em;
+  letter-spacing: normal;
+  line-height:    1.25;
+}
+
+span.math.inline .katex {
+  padding: 0 0.14em;
+}
+
+.katex-display {
+  overflow-x:    auto;
+  overflow-y:    hidden;
+  margin-top:    1.25rem;
+  margin-bottom: 1.35rem;
+  padding:       0.3rem 0.15rem;
+}
+
+.katex-display > .katex {
+  font-size: 1.06em;
+}
+
+/* Keep Latin math terms (e.g., s.t.) in KaTeX_Main while Chinese \text{...} falls back to 汇文正楷 */
+.katex .cjk_fallback,
+.katex .text,
+.katex .mord.text {
+  font-family: 'KaTeX_Main', 'Huiwen-ZhengKai', 'Kaiti SC', 'STKaiti', serif;
+}
+
+/* ~*~ Print Etiquette (Clean Letterpress Booklet) ~*~ */
+
+@media print {
+  #top-bar,
+  #reading-progress,
+  #back-to-top,
+  #site-toast,
+  .vertical-folio,
+  .article-toc,
+  .article-nav,
+  .code-copy-btn,
+  .heading-anchor {
+    display: none !important;
+  }
+
+  html, body {
+    background-color: #ffffff !important;
+    color:            #111111 !important;
+    font-size:        11.5pt;
+    margin-bottom:    0;
+  }
+
+  p, h2, h3 {
+    orphans: 3;
+    widows:  3;
+  }
+
+  h2, h3, h4 {
+    page-break-after: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration:       0.01ms !important;
+    scroll-behavior:           auto !important;
+  }
+}
